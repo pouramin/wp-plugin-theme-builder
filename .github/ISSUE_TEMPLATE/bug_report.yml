@@ -1,0 +1,21 @@
+name: Bug report
+description: A script, template or reference produced something wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Command you ran, what you expected, what you got. Paste the output.
+    validations: {required: true}
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, agent (Claude Code / Codex / none), WordPress and PHP versions if relevant
+    validations: {required: true}
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest reproduction
+      description: Ideally a scaffold command plus one edit. A failing test is even better.

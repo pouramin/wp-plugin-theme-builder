@@ -1,0 +1,15 @@
+name: Feature or gap
+description: A missing scaffold, check, language or reference
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What is missing and who needs it
+      description: See docs/AUDIT.md first (W3 checker gaps, W5 missing scaffolds, W6 other languages).
+    validations: {required: true}
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How you would know it works
+      description: The test, mutation case or in-WordPress check that would prove it.

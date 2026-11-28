@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Known limitations
+    url: https://github.com/pouramin/wp-plugin-theme-builder/blob/main/docs/AUDIT.md
+    about: Check the audit first; many gaps are already listed there.

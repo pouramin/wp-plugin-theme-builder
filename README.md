@@ -139,7 +139,7 @@ python benchmarks/mutation_test.py            # which defects does the checker c
 To re-run the in-WordPress benchmark you need Node 18+ and `npm i @wp-playground/cli @php-wasm/node
 @php-wasm/universal`; see [`docs/BENCHMARK.md`](docs/BENCHMARK.md#reproduce).
 
-Contributions that close a gap listed in [`docs/AUDIT.md`](docs/AUDIT.md) are the most useful: first a failing
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Contributions that close a gap listed in [`docs/AUDIT.md`](docs/AUDIT.md) are the most useful: first a failing
 test or benchmark case, then the fix. Add a line to `CHANGELOG.md`.
 
 ## License
