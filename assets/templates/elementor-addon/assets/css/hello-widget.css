@@ -1,0 +1,13 @@
+/* Logical properties only: identical code serves English (LTR) and Persian (RTL). */
+.__SLUG__-hello {
+	padding: 1.25rem;
+	border-inline-start: 4px solid currentColor;
+}
+
+.__SLUG__-hello__title {
+	margin-block: 0 0.5rem;
+}
+
+.__SLUG__-hello__text {
+	margin: 0;
+}

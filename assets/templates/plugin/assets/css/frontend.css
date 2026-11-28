@@ -1,0 +1,7 @@
+/* Logical properties keep this correct in both English (LTR) and Persian (RTL). */
+.__SLUG__-greeting {
+	margin-block: 1em;
+	padding-inline-start: 1em;
+	border-inline-start: 4px solid currentColor;
+	text-align: start;
+}

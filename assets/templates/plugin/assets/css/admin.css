@@ -1,0 +1,9 @@
+/*
+ * Admin styles. Use CSS logical properties (margin-inline-start, padding-inline,
+ * text-align: start) so the same file works for LTR (English) and RTL (Persian)
+ * without a separate -rtl.css.
+ */
+.__SLUG__-wrap .form-table th {
+	text-align: start;
+	padding-inline-end: 20px;
+}
