@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-22.04, windows-latest]  # 22.04 still ships Python 3.9; ubuntu-latest does not
         python: ["3.9", "3.12"]
     steps:
       - uses: actions/checkout@v4
