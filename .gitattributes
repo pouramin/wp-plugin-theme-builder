@@ -1,0 +1,9 @@
+# Keep LF everywhere: the templates are copied into WordPress plugins and compared byte-for-byte in tests.
+* text=auto eol=lf
+
+# Compiled / binary assets
+*.mo   binary
+*.woff2 binary
+*.zip  binary
+*.png  binary
+*.jpg  binary

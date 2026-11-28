@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    name: Self-tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit and regression tests
+        run: python -m unittest discover -s tests -v
+        env:
+          PYTHONIOENCODING: utf-8
+
+  php-lint:
+    name: PHP syntax of scaffolds and examples (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["7.4", "8.3"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lint the shipped templates and the "after" examples
+        run: |
+          python scripts/scaffold.py plugin --name "Ci Plugin" --slug ci-plugin --out /tmp/ci --no-i18n
+          python scripts/scaffold.py elementor-addon --name "Ci Addon" --slug ci-addon --out /tmp/ci --no-i18n
+          python scripts/scaffold.py block-theme --name "Ci Theme" --slug ci-theme --out /tmp/ci --no-i18n --no-font
+          find /tmp/ci examples/*/after -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  mutation:
+    name: Checker mutation test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python benchmarks/mutation_test.py --md mutation.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mutation-report
+          path: mutation.md

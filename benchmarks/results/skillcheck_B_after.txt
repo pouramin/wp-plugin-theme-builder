@@ -1,0 +1,4 @@
+[INFO ] -: php not installed: syntax was not linted
+[INFO ] screenshot.png: no screenshot (1200x900) for the theme picker
+
+theme 'chai-ketab': 0 error(s), 0 warning(s), 2 note(s)

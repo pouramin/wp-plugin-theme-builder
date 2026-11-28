@@ -1,0 +1,53 @@
+/*
+ * Logical properties only: this one file is correct in English (LTR) and Persian (RTL).
+ * No letter-spacing anywhere: it breaks Arabic-script letter joining.
+ */
+.fa-testimonials {
+	display: grid;
+	gap: 1.25rem;
+	margin-block: 1.5rem;
+}
+
+.fa-testimonials--grid {
+	grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+
+.fa-testimonials__item {
+	margin: 0;
+	padding-block: 1rem;
+	padding-inline: 1.25rem;
+	border-inline-start: 4px solid currentColor;
+	border-radius: 0.375rem;
+	background: rgb(0 0 0 / 4%);
+	text-align: start;
+}
+
+.fa-testimonials__stars {
+	margin: 0 0 0.5rem;
+	color: #b45309;
+	font-size: 1.125rem;
+}
+
+.fa-testimonials__text {
+	margin: 0 0 0.75rem;
+	line-height: 1.8;
+}
+
+.fa-testimonials__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	font-size: 0.875rem;
+}
+
+.fa-testimonials__meta cite {
+	font-weight: 600;
+	font-style: normal; /* synthetic italics look poor in Persian */
+}
+
+/* Persian reading comfort without touching English pages. */
+:lang(fa) .fa-testimonials,
+.rtl .fa-testimonials {
+	font-family: Vazirmatn, Tahoma, "Segoe UI", system-ui, sans-serif;
+	line-height: 1.9;
+}

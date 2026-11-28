@@ -1,0 +1,10 @@
+{"php":"7.4","file":"examples/plugin-testimonials/after/fa-testimonials/fa-testimonials.php","ok":true,"error":null}
+{"php":"7.4","file":"examples/plugin-testimonials/after/fa-testimonials/includes/class-format.php","ok":true,"error":null}
+{"php":"7.4","file":"examples/plugin-testimonials/after/fa-testimonials/includes/class-meta-box.php","ok":true,"error":null}
+{"php":"7.4","file":"examples/plugin-testimonials/after/fa-testimonials/includes/class-plugin.php","ok":true,"error":null}
+{"php":"7.4","file":"examples/plugin-testimonials/after/fa-testimonials/includes/class-post-type.php","ok":true,"error":null}
+{"php":"7.4","file":"examples/plugin-testimonials/after/fa-testimonials/includes/class-query.php","ok":true,"error":null}
+{"php":"7.4","file":"examples/plugin-testimonials/after/fa-testimonials/includes/class-rest-api.php","ok":true,"error":null}
+{"php":"7.4","file":"examples/plugin-testimonials/after/fa-testimonials/includes/class-settings-page.php","ok":true,"error":null}
+{"php":"7.4","file":"examples/plugin-testimonials/after/fa-testimonials/includes/class-shortcode.php","ok":true,"error":null}
+{"php":"7.4","file":"examples/plugin-testimonials/after/fa-testimonials/uninstall.php","ok":true,"error":null}

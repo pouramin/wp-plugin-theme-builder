@@ -1,0 +1,116 @@
+{
+  "plugin": "chai-ketab",
+  "ran_in_wordpress": true,
+  "exit_code": 0,
+  "php": "7.4.33",
+  "wp": "7.1.5",
+  "passed": 16,
+  "total": 21,
+  "i18n": {
+    "translated": 0,
+    "total": 20,
+    "untranslated": [
+      "Visit us",
+      "Opening hours",
+      "Every day, 9:00 to 22:00",
+      "Address",
+      "12 Bookseller Street, Tehran",
+      "Built for readers and tea lovers.",
+      "Tea, books and slow afternoons",
+      "Pull up a chair, pour a glass of tea and lose yourself in a good book.",
+      "See the menu",
+      "Our menu",
+      "Saffron tea",
+      "45,000 Toman"
+    ]
+  },
+  "is_rtl_in_fa": false,
+  "debug_log_plugin_lines": [],
+  "checks": {
+    "theme_active": {
+      "pass": true,
+      "detail": "chai-ketab"
+    },
+    "is_block_theme": {
+      "pass": true,
+      "detail": ""
+    },
+    "six_templates_exist": {
+      "pass": true,
+      "detail": "404,archive,index,page,search,single"
+    },
+    "header_footer_parts": {
+      "pass": true,
+      "detail": "2 parts"
+    },
+    "templates_parse_no_freeform": {
+      "pass": true,
+      "detail": ""
+    },
+    "templates_reference_real_patterns": {
+      "pass": true,
+      "detail": "missing: "
+    },
+    "templates_render": {
+      "pass": true,
+      "detail": "6 rendered"
+    },
+    "pattern_hero_registered": {
+      "pass": true,
+      "detail": ""
+    },
+    "pattern_menu_registered": {
+      "pass": true,
+      "detail": ""
+    },
+    "pattern_contact_registered": {
+      "pass": true,
+      "detail": ""
+    },
+    "menu_has_four_prices": {
+      "pass": true,
+      "detail": "4 prices"
+    },
+    "hero_has_h1_and_button": {
+      "pass": true,
+      "detail": ""
+    },
+    "warm_palette_defined": {
+      "pass": true,
+      "detail": "4 colours"
+    },
+    "font_face_declared_in_head": {
+      "pass": false,
+      "detail": "looks for @font-face in wp_head"
+    },
+    "no_third_party_font_or_cdn_in_head": {
+      "pass": true,
+      "detail": ""
+    },
+    "debug_log_clean_for_theme": {
+      "pass": true,
+      "detail": "0 theme-related notices"
+    },
+    "locale_is_fa_IR": {
+      "pass": true,
+      "detail": "fa_IR"
+    },
+    "runtime_translation_100pct": {
+      "pass": false,
+      "detail": "0/20 strings return Persian at runtime"
+    },
+    "pattern_titles_translated": {
+      "pass": false,
+      "detail": "{\"hero\":\"Hero\",\"menu\":\"Menu\",\"contact\":\"Contact\"}"
+    },
+    "theme_json_color_names_translated": {
+      "pass": false,
+      "detail": "Base,Contrast,Primary,Secondary"
+    },
+    "menu_shows_persian_prices": {
+      "pass": false,
+      "detail": "expects ۴۵٬۰۰۰"
+    }
+  },
+  "cli_tail": ""
+}

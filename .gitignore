@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Node (benchmark tooling is installed on demand: npm i @wp-playground/cli @php-wasm/node @php-wasm/universal)
+node_modules/
+package-lock.json
+
+# Build output. The release zip is built with: python tools/build_release.py
+/dist/
+
+# The example zips are deliberate deliverables of the worked examples.
+!examples/**/dist/
+!examples/**/dist/*.zip
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Graphify / local agent state
+graphify-out/
+.claude/
+
+# Pristine copy of the skill as received (version 1.0.0), kept for diffing
+.original-1.0.0/

@@ -1,0 +1,141 @@
+{
+  "project": "fa-testimonials",
+  "kind": "plugin",
+  "pass": 25,
+  "fail": 0,
+  "score": 100,
+  "checks": {
+    "C01_headers_complete": {
+      "status": "pass",
+      "detail": ""
+    },
+    "C02_text_domain_equals_folder": {
+      "status": "pass",
+      "detail": "'fa-testimonials' vs 'fa-testimonials'"
+    },
+    "C03_i18n_calls_use_literal_slug_domain": {
+      "status": "pass",
+      "detail": "29 calls; problems: []"
+    },
+    "C04_no_sentence_concatenation": {
+      "status": "pass",
+      "detail": "0 concatenated i18n calls"
+    },
+    "C05_pot_template_shipped": {
+      "status": "pass",
+      "detail": "languages\\fa-testimonials.pot"
+    },
+    "C06_persian_po_shipped": {
+      "status": "pass",
+      "detail": "languages\\fa-testimonials-fa_IR.po"
+    },
+    "C07_mo_compiled_and_loads": {
+      "status": "pass",
+      "detail": "29 entries"
+    },
+    "C08_mo_covers_source_strings": {
+      "status": "pass",
+      "detail": "27/27 source strings are in the .mo"
+    },
+    "C09_persian_orthography": {
+      "status": "pass",
+      "detail": "Arabic ي/ك: 0; missing half-space after می: 0"
+    },
+    "C10_po_placeholders_preserved": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C10b_no_untranslated_entries": {
+      "status": "pass",
+      "detail": "0 empty"
+    },
+    "C11_no_physical_left_right": {
+      "status": "pass",
+      "detail": "0: []"
+    },
+    "C12_no_letter_spacing": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C13_no_third_party_cdn_or_fonts": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C14_installable_zip_with_slug_root": {
+      "status": "pass",
+      "detail": "fa-testimonials-0.1.0.zip: roots=['fa-testimonials']"
+    },
+    "C15_readme_present_and_versions_agree": {
+      "status": "pass",
+      "detail": "Version 0.1.0 vs Stable tag 0.1.0"
+    },
+    "C16_php_parses_on_7.4": {
+      "status": "pass",
+      "detail": "10/10 files parse"
+    },
+    "C17_abspath_guard_everywhere": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C18_no_debug_code": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C19_output_escaped": {
+      "status": "pass",
+      "detail": "0: []"
+    },
+    "C20_superglobals_sanitised": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C21_state_changes_have_nonce_and_capability": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C22_rest_routes_declare_permission_callback": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C23_sql_prepared": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C24_uninstall_removes_options": {
+      "status": "pass",
+      "detail": "options ['fatm_options']; missing []"
+    },
+    "T01_theme_json_valid_versioned_schema": {
+      "status": "na",
+      "detail": "theme only"
+    },
+    "T02_block_theme_required_files": {
+      "status": "na",
+      "detail": "theme only"
+    },
+    "T03_no_hardcoded_text_in_templates": {
+      "status": "na",
+      "detail": "theme only"
+    },
+    "T04_persian_font_bundled_with_licence": {
+      "status": "na",
+      "detail": "theme only"
+    },
+    "T05_theme_json_names_extracted_to_pot": {
+      "status": "na",
+      "detail": "theme only"
+    },
+    "T06_tags_rtl_and_translation_ready": {
+      "status": "na",
+      "detail": "theme only"
+    },
+    "T07_patterns_have_titles_and_namespaced_slugs": {
+      "status": "na",
+      "detail": "theme only"
+    },
+    "T08_persian_line_height_ge_1.7": {
+      "status": "na",
+      "detail": "theme only"
+    }
+  }
+}

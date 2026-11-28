@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: FA Testimonials 1.0.0\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Testimonials"
+msgstr "نظرات مشتریان"
+
+msgid "Testimonial"
+msgstr "نظر مشتری"
+
+msgid "Add new testimonial"
+msgstr "افزودن نظر جدید"
+
+msgid "Edit testimonial"
+msgstr "ویرایش نظر"
+
+msgid "All testimonials"
+msgstr "همهٔ نظرات"
+
+msgid "Testimonial details"
+msgstr "جزئیات نظر مشتری"
+
+msgid "Customer name"
+msgstr "نام مشتری"
+
+msgid "Rating (1-5)"
+msgstr "امتیاز (۱ تا ۵)"
+
+msgid "Testimonials settings"
+msgstr "تنظیمات نظرات مشتریان"
+
+msgid "Default layout"
+msgstr "چیدمان پیش‌فرض"
+
+msgid "List"
+msgstr "فهرست"
+
+msgid "Grid"
+msgstr "شبکه‌ای"
+
+msgid "Jalali dates"
+msgstr "تاریخ شمسی"
+
+msgid "Show dates in the Jalali (Shamsi) calendar"
+msgstr "نمایش تاریخ‌ها با تقویم جلالی (شمسی)"
+
+msgid "Persian digits"
+msgstr "ارقام فارسی"
+
+msgid "Show numbers with Persian digits"
+msgstr "نمایش اعداد با ارقام فارسی"
+
+msgid "No testimonials yet."
+msgstr "هنوز نظری ثبت نشده است."

@@ -1,0 +1,237 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: chai-ketab\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Generator: wp-plugin-theme-builder i18n_tool\n"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Base"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Contrast"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Secondary"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Vazirmatn"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "System"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Extra large"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr ""
+
+#: patterns/contact.php:16
+msgid "Visit us"
+msgstr ""
+
+#: patterns/contact.php:20
+msgid "Opening hours"
+msgstr ""
+
+#: patterns/contact.php:20
+msgid "Every day, 9:00 to 22:00"
+msgstr ""
+
+#: patterns/contact.php:24
+msgid "Address"
+msgstr ""
+
+#: patterns/contact.php:24
+msgid "12 Bookseller Street, Tehran"
+msgstr ""
+
+#: patterns/footer-note.php:14
+msgid "Built for readers and tea lovers."
+msgstr ""
+
+#: patterns/hero.php:16
+msgid "Tea, books and slow afternoons"
+msgstr ""
+
+#: patterns/hero.php:20
+msgid "Pull up a chair, pour a glass of tea and lose yourself in a good book."
+msgstr ""
+
+#: patterns/hero.php:25
+msgid "See the menu"
+msgstr ""
+
+#: patterns/menu.php:16
+msgid "Our menu"
+msgstr ""
+
+#: patterns/menu.php:21
+msgid "Saffron tea"
+msgstr ""
+
+#: patterns/menu.php:25
+msgid "45,000 Toman"
+msgstr ""
+
+#: patterns/menu.php:31
+msgid "Cardamom coffee"
+msgstr ""
+
+#: patterns/menu.php:35
+msgid "60,000 Toman"
+msgstr ""
+
+#: patterns/menu.php:41
+msgid "Walnut cake"
+msgstr ""
+
+#: patterns/menu.php:45
+msgid "55,000 Toman"
+msgstr ""
+
+#: patterns/menu.php:51
+msgid "Pistachio baklava"
+msgstr ""
+
+#: patterns/menu.php:55
+msgid "70,000 Toman"
+msgstr ""
+
+#: patterns/no-results.php:14 patterns/not-found.php:18
+msgid "Nothing matched your search. Try different keywords."
+msgstr ""
+
+#: patterns/not-found.php:14
+msgid "Page not found"
+msgstr ""
+
+#: style.css
+msgid "Chai & Ketab"
+msgstr ""
+
+#: style.css
+msgid "A warm block theme for a small bookshop cafe, built for Persian and English sites with full RTL support."
+msgstr ""
+
+#: patterns\contact.php
+msgctxt "Pattern title"
+msgid "Contact"
+msgstr ""
+
+#: patterns\contact.php
+msgctxt "Pattern description"
+msgid "Opening hours and address."
+msgstr ""
+
+#: patterns\footer-note.php
+msgctxt "Pattern title"
+msgid "Footer note"
+msgstr ""
+
+#: patterns\footer-note.php
+msgctxt "Pattern description"
+msgid "A short note shown in the footer."
+msgstr ""
+
+#: patterns\hero.php
+msgctxt "Pattern title"
+msgid "Hero"
+msgstr ""
+
+#: patterns\hero.php
+msgctxt "Pattern description"
+msgid "A welcome section for the cafe with a call-to-action button."
+msgstr ""
+
+#: patterns\menu.php
+msgctxt "Pattern title"
+msgid "Menu"
+msgstr ""
+
+#: patterns\menu.php
+msgctxt "Pattern description"
+msgid "Four menu items with prices."
+msgstr ""
+
+#: patterns\no-results.php
+msgctxt "Pattern title"
+msgid "No results"
+msgstr ""
+
+#: patterns\no-results.php
+msgctxt "Pattern description"
+msgid "Message shown when a query returns no posts."
+msgstr ""
+
+#: patterns\not-found.php
+msgctxt "Pattern title"
+msgid "Page not found"
+msgstr ""
+
+#: patterns\not-found.php
+msgctxt "Pattern description"
+msgid "Message shown on the 404 template."
+msgstr ""
+

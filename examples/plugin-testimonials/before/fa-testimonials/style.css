@@ -1,0 +1,7 @@
+.fatm { display: grid; gap: 1rem; margin: 1.5rem 0; }
+.fatm-grid { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.fatm-item { margin: 0; padding: 1rem 1.25rem; border-inline-start: 4px solid currentColor; background: rgba(0, 0, 0, 0.04); }
+.fatm-stars { color: #b45309; font-size: 1.1rem; margin-bottom: 0.4rem; }
+.fatm-item p { margin: 0 0 0.6rem; line-height: 1.8; }
+.fatm-item footer { font-size: 0.875rem; }
+.fatm-item cite { font-style: normal; font-weight: 600; }

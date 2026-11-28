@@ -22,6 +22,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,19 +44,26 @@ def clean_text(s):
 
 def fetch_vazirmatn(dest_dir):
     """Best-effort: download the Vazirmatn variable font (SIL OFL) through npm."""
-    if not shutil.which("npm"):
+    # Use the resolved path: on Windows `npm` is `npm.cmd`, which subprocess cannot start by bare name.
+    npm = shutil.which("npm")
+    if not npm:
         return False, "npm not found"
     with tempfile.TemporaryDirectory() as tmp:
         try:
-            subprocess.run(["npm", "pack", "vazirmatn", "--silent"], cwd=tmp, check=True,
+            subprocess.run([npm, "pack", "vazirmatn", "--silent"], cwd=tmp, check=True,
                            capture_output=True, timeout=120)
             tgz = next(f for f in os.listdir(tmp) if f.endswith(".tgz"))
-            subprocess.run(["tar", "-xzf", tgz, "package/fonts/webfonts/Vazirmatn[wght].woff2", "package/OFL.txt"],
-                           cwd=tmp, check=True, capture_output=True)
+            # tarfile instead of the `tar` binary: bsdtar/GNU tar treat "[wght]" in the member name as a glob.
             os.makedirs(dest_dir, exist_ok=True)
-            shutil.copy(os.path.join(tmp, "package", "fonts", "webfonts", "Vazirmatn[wght].woff2"),
-                        os.path.join(dest_dir, "Vazirmatn-VF.woff2"))
-            shutil.copy(os.path.join(tmp, "package", "OFL.txt"), os.path.join(dest_dir, "OFL.txt"))
+            wanted = {"package/fonts/webfonts/Vazirmatn[wght].woff2": "Vazirmatn-VF.woff2",
+                      "package/OFL.txt": "OFL.txt"}
+            with tarfile.open(os.path.join(tmp, tgz), "r:gz") as tf:
+                for member, out_name in wanted.items():
+                    src = tf.extractfile(member)
+                    if src is None:
+                        raise FileNotFoundError(member)
+                    with open(os.path.join(dest_dir, out_name), "wb") as fh:
+                        shutil.copyfileobj(src, fh)
             return True, "ok"
         except Exception as exc:  # network blocked, npm missing registry, etc.
             return False, str(exc)

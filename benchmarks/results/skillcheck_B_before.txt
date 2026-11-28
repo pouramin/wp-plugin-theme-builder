@@ -1,0 +1,7 @@
+[ERROR] languages\chai-ketab.pot: missing .pot template: run scripts/i18n_tool.py all <dir> --lang fa_IR
+[ERROR] languages\fa_IR.mo: missing compiled Persian .mo: run scripts/i18n_tool.py all <dir> --lang fa_IR
+[ERROR] languages\fa_IR.po: 27 strings in code are not in the .po (stale): re-run i18n_tool.py all
+[INFO ] -: php not installed: syntax was not linted
+[INFO ] screenshot.png: no screenshot (1200x900) for the theme picker
+
+theme 'chai-ketab': 3 error(s), 0 warning(s), 2 note(s)

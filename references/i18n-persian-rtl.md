@@ -117,12 +117,30 @@ function myp_normalize_fa( $s ) {
 **Jalali (Shamsi) calendar**: WordPress dates are Gregorian. For Jalali display use PHP's `intl` when available (check `class_exists( 'IntlDateFormatter' )`):
 
 ```php
-function myp_jalali_date( $timestamp, $pattern = 'd MMMM y', $latin_digits = false ) {
-	$locale = 'fa_IR@calendar=persian' . ( $latin_digits ? ';numbers=latn' : '' );
-	$f      = new IntlDateFormatter( $locale, IntlDateFormatter::NONE, IntlDateFormatter::NONE, wp_timezone_string(), IntlDateFormatter::TRADITIONAL, $pattern );
-	return $f->format( (int) $timestamp );
+// ICU rejects bare UTC offsets. wp_timezone_string() returns '+00:00' on every site that never picked
+// a city (the WordPress default), and `new IntlDateFormatter( ..., '+00:00', ... )` then throws.
+function myp_icu_timezone() {
+	$tz = wp_timezone_string(); // 'Asia/Tehran', or an offset like '+03:30'.
+	return preg_match( '/^[+-]\d{2}:\d{2}$/', $tz ) ? 'GMT' . $tz : $tz;
 }
-// 2026-11-26 -> "5 آذر 1405" with latin digits (verified)
+function myp_jalali_date( $timestamp, $pattern = 'd MMMM y', $latin_digits = false ) {
+	if ( class_exists( 'IntlDateFormatter' ) ) {
+		try {
+			$locale = 'fa_IR@calendar=persian' . ( $latin_digits ? ';numbers=latn' : '' );
+			$f      = new IntlDateFormatter( $locale, IntlDateFormatter::NONE, IntlDateFormatter::NONE, myp_icu_timezone(), IntlDateFormatter::TRADITIONAL, $pattern );
+			$out    = $f ? $f->format( (int) $timestamp ) : false;
+			if ( false !== $out ) {
+				return $out;
+			}
+		} catch ( \Throwable $e ) {
+			// fall through to Gregorian: a date must never take the page down.
+		}
+	}
+	return wp_date( get_option( 'date_format' ), (int) $timestamp );
+}
+// myp_jalali_date( 2026-03-21 12:00 UTC, 'd MMMM y', true ) -> "1 فروردین 1405" ( "۱ فروردین ۱۴۰۵" with $latin_digits = false ).
+// Run exactly as written in WordPress 7.1 / PHP 7.4 with intl, at the site timezones '+00:00' (the default),
+// '+03:30' and 'Asia/Tehran': same output each time. The first version of this snippet fataled at '+00:00'.
 ```
 - No `intl` on the host? Use the user's existing Jalali plugin (WP-Parsidate) or `morilog/jalali` through Composer (prefix its namespace). Do not hand-roll leap-year math.
 - Store Gregorian/UTC in the database; convert only for display and for parsing user input.

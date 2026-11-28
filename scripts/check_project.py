@@ -141,12 +141,17 @@ def check_css(root, rel, p, has_rtl_file):
     if re.search(r"/\*\s*RTL-checked", text):
         return
     physical = re.compile(r"(?<![\w-])(margin|padding)-(left|right)\s*:|(?<![\w-])(left|right)\s*:\s*[-\d.]|(?<![\w-])float\s*:\s*(left|right)|text-align\s*:\s*(left|right)|border-(left|right)(-\w+)?\s*:|(?<![\w-])(margin|padding)\s*:\s*[^;]*\b\d")
+    def drop_symmetric(line):
+        # Shorthands with 1, 2 or 3 values (and 4 values whose 2nd == 4th) are horizontally
+        # symmetric, so they are RTL-safe: `margin: 0 0 .5rem` is top / left+right / bottom.
+        def repl(m):
+            vals = m.group(2).split()
+            return "" if len(vals) != 4 or vals[1] == vals[3] else m.group(0)
+        return re.sub(r"(?<![\w-])(margin|padding)\s*:\s*([^;}]+)", repl, line)
+
     hits = 0
     for i, line in enumerate(text.split("\n"), 1):
-        if physical.search(line) and not line.strip().startswith(("/*", "*")):
-            m = re.search(r"(margin|padding)\s*:\s*([^;]+);", line)
-            if m and len(m.group(2).split()) not in (3, 4):
-                continue  # 1-2 values are symmetric
+        if physical.search(drop_symmetric(line)) and not line.strip().startswith(("/*", "*")):
             hits += 1
             if hits <= 5:
                 lvl = "info" if has_rtl_file else "warn"

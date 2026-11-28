@@ -1,0 +1,175 @@
+{
+  "plugin": "fa-testimonials",
+  "ran_in_wordpress": true,
+  "exit_code": 0,
+  "php": "7.4.33",
+  "wp": "7.1.5",
+  "passed": 35,
+  "total": 39,
+  "i18n": {
+    "translated": 29,
+    "total": 29,
+    "untranslated": []
+  },
+  "is_rtl_in_fa": false,
+  "debug_log_plugin_lines": [],
+  "checks": {
+    "plugin_active": {
+      "pass": true,
+      "detail": "fa-testimonials/fa-testimonials.php"
+    },
+    "cpt_registered": {
+      "pass": true,
+      "detail": ""
+    },
+    "cpt_in_rest": {
+      "pass": true,
+      "detail": ""
+    },
+    "shortcode_renders": {
+      "pass": true,
+      "detail": "1090 bytes"
+    },
+    "shortcode_xss_escaped": {
+      "pass": true,
+      "detail": "raw <script> must not appear"
+    },
+    "shortcode_draft_hidden": {
+      "pass": true,
+      "detail": ""
+    },
+    "shortcode_layout_class": {
+      "pass": true,
+      "detail": "layout=grid reflected in markup"
+    },
+    "shortcode_min_rating": {
+      "pass": true,
+      "detail": ""
+    },
+    "shortcode_count": {
+      "pass": true,
+      "detail": "1 names shown for count=1"
+    },
+    "shortcode_persian_digits_attr": {
+      "pass": true,
+      "detail": "count=\"۱\" (Persian digit)"
+    },
+    "jalali_latin_digits": {
+      "pass": false,
+      "detail": "expects \"فروردین\" and 1405"
+    },
+    "jalali_persian_digits": {
+      "pass": false,
+      "detail": "expects ۱۴۰۵"
+    },
+    "jalali_no_crash_default_timezone": {
+      "pass": false,
+      "detail": "site timezone: +00:00 | EXCEPTION IntlException: datefmt_create: no such time zone: '+00:00': U_ILLEGAL_ARGUMENT_ERROR"
+    },
+    "gregorian_when_off": {
+      "pass": true,
+      "detail": "Jalali off -> Gregorian 2026"
+    },
+    "rest_public_200": {
+      "pass": true,
+      "detail": "status 200"
+    },
+    "rest_published_only": {
+      "pass": true,
+      "detail": "items: 3"
+    },
+    "rest_shape": {
+      "pass": true,
+      "detail": "keys: id,title,content,customer,rating,date"
+    },
+    "rest_no_draft_leak": {
+      "pass": true,
+      "detail": ""
+    },
+    "rest_no_anon_write": {
+      "pass": true,
+      "detail": "POST -> 404"
+    },
+    "rest_cpt_anon_write_blocked": {
+      "pass": true,
+      "detail": ""
+    },
+    "settings_menu_registered": {
+      "pass": true,
+      "detail": "under Settings with slug fa-testimonials"
+    },
+    "setting_registered_with_sanitizer": {
+      "pass": true,
+      "detail": ""
+    },
+    "settings_page_renders": {
+      "pass": true,
+      "detail": "1206 bytes"
+    },
+    "settings_sanitised": {
+      "pass": true,
+      "detail": "{\"layout\":\"list\",\"jalali\":1,\"fa_digits\":0}"
+    },
+    "metabox_has_nonce": {
+      "pass": true,
+      "detail": "fatm_meta_nonce"
+    },
+    "metabox_save_rejects_missing_nonce": {
+      "pass": true,
+      "detail": ""
+    },
+    "metabox_save_rejects_bad_nonce": {
+      "pass": true,
+      "detail": ""
+    },
+    "metabox_save_ok_sanitised": {
+      "pass": true,
+      "detail": "Sara K"
+    },
+    "metabox_persian_digit_rating": {
+      "pass": true,
+      "detail": "saved 4"
+    },
+    "metabox_rating_clamped": {
+      "pass": true,
+      "detail": "saved 5"
+    },
+    "metabox_save_rejects_unprivileged": {
+      "pass": true,
+      "detail": "subscriber write attempt"
+    },
+    "save_without_post_data_safe": {
+      "pass": true,
+      "detail": ""
+    },
+    "debug_log_clean_for_plugin": {
+      "pass": true,
+      "detail": "0 plugin-related notices"
+    },
+    "locale_is_fa_IR": {
+      "pass": true,
+      "detail": "fa_IR"
+    },
+    "runtime_translation_100pct": {
+      "pass": true,
+      "detail": "29/29 strings return Persian at runtime"
+    },
+    "runtime_translation_any": {
+      "pass": true,
+      "detail": "29/29"
+    },
+    "persian_site_jalali_digits": {
+      "pass": false,
+      "detail": ""
+    },
+    "deactivates_cleanly": {
+      "pass": true,
+      "detail": ""
+    },
+    "uninstall_removes_option": {
+      "pass": true,
+      "detail": "uninstall.php ran"
+    }
+  },
+  "cli_tail": ""
+}

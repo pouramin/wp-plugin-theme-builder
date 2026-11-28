@@ -1,0 +1,447 @@
+{
+  "caught": 16,
+  "grader_caught": 25,
+  "either": 26,
+  "total": 31,
+  "rows": [
+    {
+      "id": "M01",
+      "rule": "2",
+      "defect": "PHP file with class but no ABSPATH guard",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C17_abspath_guard_everywhere"
+      ],
+      "matching": [
+        "ERROR: includes/class-shortcode.php: no `defined( 'ABSPATH' ) || exit;` guard: file can be executed directly"
+      ],
+      "other_new_findings": []
+    },
+    {
+      "id": "M02",
+      "rule": "7",
+      "defect": "i18n call uses a foreign text domain",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C03_i18n_calls_use_literal_slug_domain"
+      ],
+      "matching": [
+        "WARN: includes/class-shortcode.php: __() uses domain 'some-other-plugin', expected 'mut-demo'"
+      ],
+      "other_new_findings": []
+    },
+    {
+      "id": "M03",
+      "rule": "7",
+      "defect": "i18n call uses a variable text domain",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C03_i18n_calls_use_literal_slug_domain"
+      ],
+      "matching": [
+        "ERROR: includes/class-shortcode.php: __() text domain must be a string literal (tools cannot extract variables)"
+      ],
+      "other_new_findings": []
+    },
+    {
+      "id": "M04",
+      "rule": "3",
+      "defect": "echo $variable without escaping",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C19_output_escaped"
+      ],
+      "matching": [
+        "WARN: includes/class-shortcode.php: echo of a variable without late escaping (esc_html/esc_attr/esc_url/wp_kses_post)"
+      ],
+      "other_new_findings": []
+    },
+    {
+      "id": "M05",
+      "rule": "3",
+      "defect": "echo of a function result without escaping",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C19_output_escaped",
+        "C24_uninstall_removes_options"
+      ],
+      "matching": [],
+      "other_new_findings": []
+    },
+    {
+      "id": "M06",
+      "rule": "3",
+      "defect": "printf() of a variable into HTML without escaping",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C19_output_escaped"
+      ],
+      "matching": [],
+      "other_new_findings": []
+    },
+    {
+      "id": "M07",
+      "rule": "3",
+      "defect": "$_GET read without sanitising",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C20_superglobals_sanitised"
+      ],
+      "matching": [
+        "WARN: includes/class-shortcode.php: superglobal read without sanitising/validating on the same line"
+      ],
+      "other_new_findings": []
+    },
+    {
+      "id": "M08",
+      "rule": "3",
+      "defect": "$_POST only wp_unslash()ed then stored (not sanitised)",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C20_superglobals_sanitised",
+        "C24_uninstall_removes_options"
+      ],
+      "matching": [],
+      "other_new_findings": []
+    },
+    {
+      "id": "M09",
+      "rule": "4",
+      "defect": "admin_post handler: no nonce, no capability check",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C21_state_changes_have_nonce_and_capability",
+        "C24_uninstall_removes_options"
+      ],
+      "matching": [],
+      "other_new_findings": []
+    },
+    {
+      "id": "M10",
+      "rule": "4",
+      "defect": "register_rest_route without permission_callback",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C22_rest_routes_declare_permission_callback"
+      ],
+      "matching": [
+        "ERROR: includes/class-shortcode.php: register_rest_route without permission_callback (use __return_true only for truly public data)"
+      ],
+      "other_new_findings": []
+    },
+    {
+      "id": "M11",
+      "rule": "4",
+      "defect": "write route made public with __return_true",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": false,
+      "grader_new_fails": [],
+      "matching": [],
+      "other_new_findings": []
+    },
+    {
+      "id": "M12",
+      "rule": "5",
+      "defect": "SQL with interpolated variable inside get_results()",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C23_sql_prepared"
+      ],
+      "matching": [
+        "ERROR: includes/class-shortcode.php: SQL built from a variable without $wpdb->prepare()"
+      ],
+      "other_new_findings": []
+    },
+    {
+      "id": "M13",
+      "rule": "5",
+      "defect": "SQL built on a previous line, then passed to get_results()",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C23_sql_prepared"
+      ],
+      "matching": [],
+      "other_new_findings": []
+    },
+    {
+      "id": "M14",
+      "rule": "8",
+      "defect": "physical margin-left / float / text-align in CSS",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C11_no_physical_left_right"
+      ],
+      "matching": [
+        "WARN: assets/css/frontend.css: physical left/right property; use logical (margin-inline-start, padding-inline-end, text-align: start, inset-inline-start) or provide an RTL override"
+      ],
+      "other_new_findings": []
+    },
+    {
+      "id": "M15",
+      "rule": "8",
+      "defect": "translateX / background-position: left (not fixed by logical props)",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": false,
+      "grader_new_fails": [],
+      "matching": [],
+      "other_new_findings": []
+    },
+    {
+      "id": "M16",
+      "rule": "8",
+      "defect": "letter-spacing on Persian-capable text",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C12_no_letter_spacing"
+      ],
+      "matching": [],
+      "other_new_findings": []
+    },
+    {
+      "id": "M17",
+      "rule": "7",
+      "defect": "sentence built by concatenating __() calls",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C04_no_sentence_concatenation",
+        "C08_mo_covers_source_strings"
+      ],
+      "matching": [],
+      "other_new_findings": [
+        "ERROR: languages\\mut-demo-fa_IR.po: 2 strings in code are not in the .po (stale): re-run i18n_tool.py all"
+      ]
+    },
+    {
+      "id": "M18",
+      "rule": "6",
+      "defect": "script loaded from a CDN",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C13_no_third_party_cdn_or_fonts"
+      ],
+      "matching": [
+        "WARN: includes/class-shortcode.php: external CDN/font asset: bundle it locally (privacy, reliability, wordpress.org rules)"
+      ],
+      "other_new_findings": []
+    },
+    {
+      "id": "M19",
+      "rule": "4",
+      "defect": "wp_ajax_nopriv_ handler without nonce",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C21_state_changes_have_nonce_and_capability"
+      ],
+      "matching": [
+        "WARN: includes/class-shortcode.php: AJAX handler without nonce verification anywhere in the file"
+      ],
+      "other_new_findings": []
+    },
+    {
+      "id": "M20",
+      "rule": "9",
+      "defect": "uninstall.php does not remove the plugin's option",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C24_uninstall_removes_options"
+      ],
+      "matching": [],
+      "other_new_findings": []
+    },
+    {
+      "id": "M21",
+      "rule": "5",
+      "defect": "unserialize() on stored data",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C24_uninstall_removes_options"
+      ],
+      "matching": [],
+      "other_new_findings": []
+    },
+    {
+      "id": "M22",
+      "rule": "5",
+      "defect": "file_get_contents() on a URL instead of wp_remote_get()",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": false,
+      "grader_new_fails": [],
+      "matching": [],
+      "other_new_findings": []
+    },
+    {
+      "id": "M23",
+      "rule": "3",
+      "defect": "include of a user-controlled path",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": false,
+      "grader_new_fails": [],
+      "matching": [],
+      "other_new_findings": []
+    },
+    {
+      "id": "M24",
+      "rule": "-",
+      "defect": "eval() call",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": false,
+      "grader_new_fails": [],
+      "matching": [
+        "ERROR: includes/class-shortcode.php: eval() is forbidden"
+      ],
+      "other_new_findings": []
+    },
+    {
+      "id": "M25",
+      "rule": "-",
+      "defect": "plugin header Text Domain differs from folder slug",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C02_text_domain_equals_folder"
+      ],
+      "matching": [
+        "ERROR: mut-demo.php: Text Domain 'something-else' must equal the folder slug 'mut-demo' (wordpress.org rule, and translation loading depends on it)"
+      ],
+      "other_new_findings": [
+        "ERROR: languages\\something-else-fa_IR.mo: missing compiled Persian .mo: run scripts/i18n_tool.py all <dir> --lang fa_IR",
+        "ERROR: languages\\something-else-fa_IR.po: missing Persian .po: run scripts/i18n_tool.py all <dir> --lang fa_IR",
+        "ERROR: languages\\something-else.pot: missing .pot template: run scripts/i18n_tool.py all <dir> --lang fa_IR"
+      ]
+    },
+    {
+      "id": "M26",
+      "rule": "-",
+      "defect": "plugin header missing 'Requires PHP'",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C01_headers_complete"
+      ],
+      "matching": [
+        "WARN: mut-demo.php: missing header 'Requires PHP'"
+      ],
+      "other_new_findings": []
+    },
+    {
+      "id": "M27",
+      "rule": "-",
+      "defect": "PHP 8-only syntax (match) in a plugin declaring PHP 7.4",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": false,
+      "grader_new_fails": [],
+      "matching": [],
+      "other_new_findings": []
+    },
+    {
+      "id": "M28",
+      "rule": "-",
+      "defect": "Persian .po loses a %s placeholder",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C10_po_placeholders_preserved"
+      ],
+      "matching": [
+        "ERROR: languages\\mut-demo-fa_IR.po: placeholder/HTML mismatch between 'Hello, world!' and its Persian translation (must contain exactly the same %s/%1$s/{name}/tags)"
+      ],
+      "other_new_findings": [
+        "WARN: languages\\mut-demo-fa_IR.mo: .mo is older than .po: recompile"
+      ]
+    },
+    {
+      "id": "M29",
+      "rule": "-",
+      "defect": "Persian .po uses Arabic yeh (ي) instead of Persian yeh (ی)",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C09_persian_orthography"
+      ],
+      "matching": [
+        "WARN: languages\\mut-demo-fa_IR.po: Arabic ي/ك found in Persian text: use Persian ی (U+06CC) and ک (U+06A9)"
+      ],
+      "other_new_findings": [
+        "WARN: languages\\mut-demo-fa_IR.mo: .mo is older than .po: recompile"
+      ]
+    },
+    {
+      "id": "M30",
+      "rule": "-",
+      "defect": "Persian .po leaves a string untranslated",
+      "caught": true,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C10b_no_untranslated_entries"
+      ],
+      "matching": [
+        "ERROR: languages\\mut-demo-fa_IR.po: 1 untranslated/fuzzy Persian strings, first: 'Save Changes'"
+      ],
+      "other_new_findings": [
+        "WARN: languages\\mut-demo-fa_IR.mo: .mo is older than .po: recompile"
+      ]
+    },
+    {
+      "id": "M31",
+      "rule": "-",
+      "defect": "leftover var_dump()/error_log() debug code",
+      "caught": false,
+      "crashed": false,
+      "grader_caught": true,
+      "grader_new_fails": [
+        "C18_no_debug_code"
+      ],
+      "matching": [],
+      "other_new_findings": []
+    }
+  ]
+}

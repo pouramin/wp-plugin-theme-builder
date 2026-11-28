@@ -1,0 +1,47 @@
+# Examples: the same request, built twice
+
+Each folder holds a **before** (written by hand, no skill) and an **after** (built by following `SKILL.md`),
+from the identical prompt in [`../benchmarks/scenarios/`](../benchmarks/scenarios).
+Results and the honest caveats: [`../docs/BENCHMARK.md`](../docs/BENCHMARK.md).
+
+```
+plugin-testimonials/                       theme-persian-cafe/
+  before/fa-testimonials/   (no zip)         before/chai-ketab/        (no zip)
+  after/fa-testimonials/                     after/chai-ketab/
+  after/dist/fa-testimonials-0.1.0.zip       after/dist/chai-ketab-0.1.0.zip
+```
+
+## What differs
+
+| | before | after |
+|---|---|---|
+| Plugin structure | one file of functions | namespaced classes (`Plugin`, `Post_Type`, `Meta_Box`, `Settings_Page`, `Shortcode`, `Rest_Api`, `Query`, `Format`) |
+| Translations | hand-written `fa_IR.po` only | `.pot` + `.po` + compiled `.mo` |
+| Theme font | system stack | Vazirmatn variable `woff2` + `OFL.txt` bundled via `theme.json` |
+| Theme `theme.json` names / pattern titles | English only | extracted with contexts, translated |
+| Delivery | folder | folder + installable zip (`slug/` at the root) |
+
+What does **not** differ: nonces, capability checks, escaping, REST `permission_callback`, uninstall cleanup.
+
+## Try them
+
+1. Install the zip from `after/dist/` on a **test** site (Plugins -> Add New -> Upload, or Appearance ->
+   Themes -> Add New -> Upload), or mount the folder from `before/`.
+2. Plugin: add a Testimonial, put `[testimonials count="5"]` on a page, open *Settings -> Testimonials*, and
+   enable Jalali dates and Persian digits. Switch the site language to Persian (Settings -> General) to see the
+   translation and RTL layout.
+3. Theme: activate, open the Site Editor, insert the *Hero*, *Menu* and *Contact* patterns.
+
+Jalali dates need PHP's `intl` extension; without it the plugin falls back to Gregorian and says so on the
+settings page.
+
+## Both builds had one bug in common
+
+The first runs crashed on the Jalali shortcode on a fresh site (timezone `+00:00`). Both builds, and the skill's
+own reference recipe, carry the same fix now. The pre-fix results are kept in
+`../benchmarks/results/runtime_A_*_round1.json` as evidence.
+
+## Not verified
+
+RTL rendering in a browser; the block editor (pattern/markup validation); installs on MySQL (the runtime tests
+used WordPress Playground, which uses SQLite); the Persian wording was not reviewed by a native speaker.

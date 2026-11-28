@@ -6,6 +6,14 @@
 2. **Translations**: `python3 scripts/i18n_tool.py status <dir> --lang fa_IR` → nothing untranslated; `.mo` newer than `.po`.
 3. **PHPCS** (if Composer is available): `composer global require wp-coding-standards/wpcs phpcompatibility/phpcompatibility-wp dealerdirect/phpcodesniffer-composer-installer` then `phpcs --standard=WordPress,PHPCompatibilityWP --runtime-set testVersion 7.4- <dir>`.
 4. **Run it in WordPress**, any one of: WordPress Playground (browser or `npx @wp-playground/cli`), `npx @wordpress/env start` (Docker), a local WP + WP-CLI (`wp plugin activate slug`, `wp theme activate slug`, `wp theme is-block`, `wp eval` smoke calls). Turn on `WP_DEBUG`, `WP_DEBUG_LOG`, `SCRIPT_DEBUG`; the log must stay empty while you click through every screen.
+   **No Docker, no PHP, no WP-CLI?** WordPress Playground runs real WordPress from Node alone (`npm i @wp-playground/cli`). Verified recipe (it found a fatal that every static check missed):
+   ```bash
+   node node_modules/@wp-playground/cli/cli.js run-blueprint --blueprint bp.json --php 7.4 \
+        --mount-dir /abs/path/slug /wordpress/wp-content/plugins/slug \
+        --mount-dir /abs/path/out  /results          # a folder the PHP probe can write results into
+   ```
+   `bp.json` = `{ "preferredVersions": {"php":"7.4","wp":"latest"}, "steps": [ defineWpConfigConsts WP_DEBUG/WP_DEBUG_LOG, activatePlugin | activateTheme, runPHP "<?php require '/wordpress/wp-load.php'; ... file_put_contents('/results/x.json', ...);" ] }`. Pin the PHP version in the blueprint (the `--php` flag alone was ignored). In Git Bash set `MSYS_NO_PATHCONV=1` or the `/wordpress/...` mount path is rewritten. To test Persian, force the locale from a mu-plugin (`pre_determine_locale` + `locale` filters returning `fa_IR`); the `WPLANG` option alone is not honoured. In the probe call `do_shortcode()`, REST routes (`rest_do_request`), save handlers with and without nonce / capability, and check `wp-content/debug.log` afterwards. First run downloads WordPress (about a minute).
+   Always run the Jalali/date path once on a site whose timezone is the default `+00:00`: `IntlDateFormatter` throws on offset timezones (see the recipe in `i18n-persian-rtl.md`).
 5. **Plugin Check** (official wordpress.org plugin) for plugins; **Theme Check** / Theme Unit Test data for themes.
 6. **Persian/RTL visual pass** in the actual locale (see `i18n-persian-rtl.md` §8), plus English LTR.
 7. **Accessibility** quick pass: keyboard-only, contrast, labels; axe DevTools or Lighthouse if a browser is available.

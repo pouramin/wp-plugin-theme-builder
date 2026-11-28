@@ -1,0 +1,6 @@
+[ERROR] languages\fa-testimonials-fa_IR.mo: missing compiled Persian .mo: run scripts/i18n_tool.py all <dir> --lang fa_IR
+[ERROR] languages\fa-testimonials-fa_IR.po: 2 strings in code are not in the .po (stale): re-run i18n_tool.py all
+[ERROR] languages\fa-testimonials.pot: missing .pot template: run scripts/i18n_tool.py all <dir> --lang fa_IR
+[INFO ] -: php not installed: syntax was not linted
+
+plugin 'fa-testimonials': 3 error(s), 0 warning(s), 1 note(s)

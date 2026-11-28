@@ -1,0 +1,24 @@
+{
+  "php": "7.4.33",
+  "wp": "7.1.5",
+  "intl": true,
+  "rows": [
+    {
+      "site_timezone": "+00:00",
+      "latin_digits_arg_true": "1 فروردین 1405",
+      "default_digits": "۱ فروردین ۱۴۰۵"
+    },
+    {
+      "site_timezone": "+03:30",
+      "latin_digits_arg_true": "1 فروردین 1405",
+      "default_digits": "۱ فروردین ۱۴۰۵"
+    },
+    {
+      "site_timezone": "Asia/Tehran",
+      "latin_digits_arg_true": "1 فروردین 1405",
+      "default_digits": "۱ فروردین ۱۴۰۵"
+    }
+  ],
+  "expected_with_latin_digits": "1 فروردین 1405",
+  "all_match": true
+}

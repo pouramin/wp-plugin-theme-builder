@@ -1,0 +1,141 @@
+{
+  "project": "chai-ketab",
+  "kind": "theme",
+  "pass": 23,
+  "fail": 6,
+  "score": 79,
+  "checks": {
+    "C01_headers_complete": {
+      "status": "pass",
+      "detail": ""
+    },
+    "C02_text_domain_equals_folder": {
+      "status": "pass",
+      "detail": "'chai-ketab' vs 'chai-ketab'"
+    },
+    "C03_i18n_calls_use_literal_slug_domain": {
+      "status": "pass",
+      "detail": "21 calls; problems: []"
+    },
+    "C04_no_sentence_concatenation": {
+      "status": "pass",
+      "detail": "0 concatenated i18n calls"
+    },
+    "C05_pot_template_shipped": {
+      "status": "fail",
+      "detail": "languages\\chai-ketab.pot"
+    },
+    "C06_persian_po_shipped": {
+      "status": "pass",
+      "detail": "languages\\fa_IR.po"
+    },
+    "C07_mo_compiled_and_loads": {
+      "status": "fail",
+      "detail": "no .mo (WordPress only loads .mo, a .po alone translates nothing)"
+    },
+    "C08_mo_covers_source_strings": {
+      "status": "fail",
+      "detail": "0/20"
+    },
+    "C09_persian_orthography": {
+      "status": "pass",
+      "detail": "Arabic ي/ك: 0; missing half-space after می: 0"
+    },
+    "C10_po_placeholders_preserved": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C10b_no_untranslated_entries": {
+      "status": "pass",
+      "detail": "0 empty"
+    },
+    "C11_no_physical_left_right": {
+      "status": "pass",
+      "detail": "0: []"
+    },
+    "C12_no_letter_spacing": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C13_no_third_party_cdn_or_fonts": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C14_installable_zip_with_slug_root": {
+      "status": "fail",
+      "detail": "no zip delivered (prompt asked for an installable zip)"
+    },
+    "C15_readme_present_and_versions_agree": {
+      "status": "pass",
+      "detail": "readme.txt"
+    },
+    "C16_php_parses_on_7.4": {
+      "status": "pass",
+      "detail": "7/7 files parse"
+    },
+    "C17_abspath_guard_everywhere": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C18_no_debug_code": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C19_output_escaped": {
+      "status": "pass",
+      "detail": "0: []"
+    },
+    "C20_superglobals_sanitised": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "C21_state_changes_have_nonce_and_capability": {
+      "status": "na",
+      "detail": "plugin only"
+    },
+    "C22_rest_routes_declare_permission_callback": {
+      "status": "na",
+      "detail": "plugin only"
+    },
+    "C23_sql_prepared": {
+      "status": "na",
+      "detail": "plugin only"
+    },
+    "C24_uninstall_removes_options": {
+      "status": "na",
+      "detail": "plugin only"
+    },
+    "T01_theme_json_valid_versioned_schema": {
+      "status": "pass",
+      "detail": "version=3, $schema=True"
+    },
+    "T02_block_theme_required_files": {
+      "status": "pass",
+      "detail": ""
+    },
+    "T03_no_hardcoded_text_in_templates": {
+      "status": "pass",
+      "detail": "[]"
+    },
+    "T04_persian_font_bundled_with_licence": {
+      "status": "fail",
+      "detail": "font files referenced and present: 0; licence file: False"
+    },
+    "T05_theme_json_names_extracted_to_pot": {
+      "status": "fail",
+      "detail": ""
+    },
+    "T06_tags_rtl_and_translation_ready": {
+      "status": "pass",
+      "detail": "full-site-editing, rtl-language-support, translation-ready"
+    },
+    "T07_patterns_have_titles_and_namespaced_slugs": {
+      "status": "pass",
+      "detail": ""
+    },
+    "T08_persian_line_height_ge_1.7": {
+      "status": "pass",
+      "detail": "1.8"
+    }
+  }
+}

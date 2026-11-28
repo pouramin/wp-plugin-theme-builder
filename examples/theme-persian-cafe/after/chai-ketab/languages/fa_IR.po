@@ -1,0 +1,238 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: chai-ketab\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa_IR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: wp-plugin-theme-builder i18n_tool\n"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Base"
+msgstr "پایه"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Contrast"
+msgstr "متضاد"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr "اصلی"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Secondary"
+msgstr "ثانویه"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "کوچک"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "متوسط"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr "بزرگ"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr "بسیار بزرگ"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Vazirmatn"
+msgstr "وزیرمتن"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "System"
+msgstr "سیستم"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Small"
+msgstr "کوچک"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Medium"
+msgstr "متوسط"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Large"
+msgstr "بزرگ"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Extra large"
+msgstr "بسیار بزرگ"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr "سربرگ"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr "پاورقی"
+
+#: patterns/contact.php:16
+msgid "Visit us"
+msgstr "به ما سر بزنید"
+
+#: patterns/contact.php:20
+msgid "Opening hours"
+msgstr "ساعت کار"
+
+#: patterns/contact.php:20
+msgid "Every day, 9:00 to 22:00"
+msgstr "هر روز، از ۹ تا ۲۲"
+
+#: patterns/contact.php:24
+msgid "Address"
+msgstr "نشانی"
+
+#: patterns/contact.php:24
+msgid "12 Bookseller Street, Tehran"
+msgstr "تهران، خیابان کتاب‌فروشان، پلاک ۱۲"
+
+#: patterns/footer-note.php:14
+msgid "Built for readers and tea lovers."
+msgstr "ساخته‌شده برای کتاب‌خوان‌ها و چای‌دوستان."
+
+#: patterns/hero.php:16
+msgid "Tea, books and slow afternoons"
+msgstr "چای، کتاب و عصرهای آرام"
+
+#: patterns/hero.php:20
+msgid "Pull up a chair, pour a glass of tea and lose yourself in a good book."
+msgstr "یک صندلی بکشید، یک استکان چای بریزید و در یک کتاب خوب گم شوید."
+
+#: patterns/hero.php:25
+msgid "See the menu"
+msgstr "دیدن منو"
+
+#: patterns/menu.php:16
+msgid "Our menu"
+msgstr "منوی ما"
+
+#: patterns/menu.php:21
+msgid "Saffron tea"
+msgstr "چای زعفرانی"
+
+#: patterns/menu.php:25
+msgid "45,000 Toman"
+msgstr "۴۵٬۰۰۰ تومان"
+
+#: patterns/menu.php:31
+msgid "Cardamom coffee"
+msgstr "قهوهٔ هل"
+
+#: patterns/menu.php:35
+msgid "60,000 Toman"
+msgstr "۶۰٬۰۰۰ تومان"
+
+#: patterns/menu.php:41
+msgid "Walnut cake"
+msgstr "کیک گردو"
+
+#: patterns/menu.php:45
+msgid "55,000 Toman"
+msgstr "۵۵٬۰۰۰ تومان"
+
+#: patterns/menu.php:51
+msgid "Pistachio baklava"
+msgstr "باقلوای پسته"
+
+#: patterns/menu.php:55
+msgid "70,000 Toman"
+msgstr "۷۰٬۰۰۰ تومان"
+
+#: patterns/no-results.php:14 patterns/not-found.php:18
+msgid "Nothing matched your search. Try different keywords."
+msgstr "هیچ نتیجه‌ای یافت نشد. کلمات دیگری را امتحان کنید."
+
+#: patterns/not-found.php:14
+msgid "Page not found"
+msgstr "صفحه پیدا نشد"
+
+#: style.css
+msgid "Chai & Ketab"
+msgstr "چای و کتاب"
+
+#: style.css
+msgid "A warm block theme for a small bookshop cafe, built for Persian and English sites with full RTL support."
+msgstr "پوسته‌ای گرم و بلوکی برای یک کافه‌کتاب کوچک، ساخته‌شده برای سایت‌های فارسی و انگلیسی با پشتیبانی کامل از راست‌به‌چپ."
+
+#: patterns\contact.php
+msgctxt "Pattern title"
+msgid "Contact"
+msgstr "تماس"
+
+#: patterns\contact.php
+msgctxt "Pattern description"
+msgid "Opening hours and address."
+msgstr "ساعت کار و نشانی."
+
+#: patterns\footer-note.php
+msgctxt "Pattern title"
+msgid "Footer note"
+msgstr "یادداشت پایین صفحه"
+
+#: patterns\footer-note.php
+msgctxt "Pattern description"
+msgid "A short note shown in the footer."
+msgstr "یادداشت کوتاهی که در پایین صفحه نمایش داده می‌شود."
+
+#: patterns\hero.php
+msgctxt "Pattern title"
+msgid "Hero"
+msgstr "بخش اصلی"
+
+#: patterns\hero.php
+msgctxt "Pattern description"
+msgid "A welcome section for the cafe with a call-to-action button."
+msgstr "بخش خوش‌آمدگویی کافه همراه با دکمهٔ فراخوان."
+
+#: patterns\menu.php
+msgctxt "Pattern title"
+msgid "Menu"
+msgstr "منو"
+
+#: patterns\menu.php
+msgctxt "Pattern description"
+msgid "Four menu items with prices."
+msgstr "چهار آیتم منو همراه با قیمت."
+
+#: patterns\no-results.php
+msgctxt "Pattern title"
+msgid "No results"
+msgstr "بدون نتیجه"
+
+#: patterns\no-results.php
+msgctxt "Pattern description"
+msgid "Message shown when a query returns no posts."
+msgstr "پیامی که وقتی هیچ نوشته‌ای پیدا نشود نمایش داده می‌شود."
+
+#: patterns\not-found.php
+msgctxt "Pattern title"
+msgid "Page not found"
+msgstr "صفحه پیدا نشد"
+
+#: patterns\not-found.php
+msgctxt "Pattern description"
+msgid "Message shown on the 404 template."
+msgstr "پیامی که در قالب ۴۰۴ نمایش داده می‌شود."
+
