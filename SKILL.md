@@ -37,6 +37,7 @@ Elementor "templates" can mean three different things; confirm which when unclea
 | Using/extending another plugin (Elementor, WooCommerce, ACF, Polylang, WPML, Parsidate) | `references/external-plugins.md` |
 | **Every project**: translation + Persian + RTL rules | `references/i18n-persian-rtl.md` |
 | **Every project**: security & coding standards | `references/security-and-standards.md` |
+| Look and feel matters (new theme design, redesign, accessibility of the UI): optional companion skill `ui-ux-design-engine` | `references/design-hand-off.md` |
 | Verifying, packaging, handing over | `references/qa-and-delivery.md` |
 | Installing this skill in Claude / Codex / other agents | `references/using-in-other-agents.md` |
 
@@ -69,6 +70,8 @@ Replace the sample code with the requested behaviour. The rules below are the on
 10. **Depend on other plugins defensively**: declare `Requires Plugins:` (WP 6.5+, wordpress.org-hosted plugins) *and* check at runtime, show an admin notice, never fatal. Never bundle someone else's premium code.
 
 Block themes: put every human-readable string in a PHP **pattern** (`patterns/*.php` with `esc_html__`) and reference it from templates with `<!-- wp:pattern -->`. Raw text in `templates/*.html` cannot be translated with `.po` files.
+
+**Design work (optional companion).** If the request is about how a theme *looks* and the skill `ui-ux-design-engine` is installed, hand the design decisions to it and apply its tokens with `scripts/tokens_to_theme_json.py`; if it is not installed, continue with the defaults here. Details in `references/design-hand-off.md`.
 
 ## Step 5 - Persian / English localization
 

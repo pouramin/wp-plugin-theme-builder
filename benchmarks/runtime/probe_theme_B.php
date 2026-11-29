@@ -88,6 +88,25 @@ if ( 'en' === $phase ) {
 	$pal = wp_get_global_settings( array( 'color', 'palette', 'theme' ) );
 	chk( $r, 'warm_palette_defined', is_array( $pal ) && count( $pal ) >= 4, count( (array) $pal ) . ' colours' );
 
+	// Only for themes that ship style variations / design-token output (styles/ folder).
+	if ( is_dir( get_theme_file_path( 'styles' ) ) ) {
+		$vars  = (array) WP_Theme_JSON_Resolver::get_style_variations();
+		$dark  = null;
+		foreach ( $vars as $v ) {
+			if ( 'Dark' === ( $v['title'] ?? '' ) ) {
+				$dark = $v;
+			}
+		}
+		chk( $r, 'dark_variation_registered', null !== $dark, count( $vars ) . ' variations' );
+		$dp = $dark['settings']['color']['palette']['theme'] ?? ( $dark['settings']['color']['palette'] ?? array() );
+		$ds = array_column( (array) $dp, 'color', 'slug' );
+		$ls = array_column( $pal, 'color', 'slug' );
+		chk( $r, 'dark_palette_differs_from_light', isset( $ds['base'], $ls['base'] ) && $ds['base'] !== $ls['base'], 'light base ' . ( $ls['base'] ?? '?' ) . ' / dark base ' . ( $ds['base'] ?? '?' ) );
+		$gs = wp_get_global_stylesheet();
+		chk( $r, 'preset_css_variables_emitted', false !== strpos( $gs, '--wp--preset--color--link' ) && false !== strpos( $gs, '--wp--preset--color--on-primary' ), 'link and on-primary presets in the global stylesheet' );
+		chk( $r, 'font_size_presets_emitted', false !== strpos( $gs, '--wp--preset--font-size--display' ), 'display size preset' );
+	}
+
 	// Does the front end load a font that ships with the theme, and nothing from third parties?
 	ob_start();
 	do_action( 'wp_head' );
@@ -135,6 +154,25 @@ if ( 'fa' === $phase ) {
 	}, $pal );
 	$r['palette_names_fa'] = $names;
 	chk( $r, 'theme_json_color_names_translated', $names && ! array_intersect( array( 'Base', 'Contrast', 'Primary', 'Secondary' ), $names ), implode( ',', $names ) );
+
+	if ( is_dir( get_theme_file_path( 'styles' ) ) ) {
+		$vars   = (array) WP_Theme_JSON_Resolver::get_style_variations();
+		$titles = array_column( $vars, 'title' );
+		$r['variation_titles_fa'] = $titles;
+		chk( $r, 'variation_title_translated', $titles && ! in_array( 'Dark', $titles, true ), implode( ',', $titles ) );
+		$fs = (array) wp_get_global_settings( array( 'typography', 'fontSizes', 'theme' ) );
+		$fn = array_map( function ( $f ) {
+			return $f['name'] ?? '';
+		}, $fs );
+		$ascii = array_values( array_filter( $fn, function ( $n ) {
+			return preg_match( '/^[ -~]+$/', $n );
+		} ) );
+		chk( $r, 'font_size_names_translated', $fn && ! $ascii, $ascii ? 'English: ' . implode( ',', $ascii ) : count( $fn ) . ' names' );
+		$allc = array_filter( $names, function ( $n ) {
+			return preg_match( '/^[ -~]+$/', $n );
+		} );
+		chk( $r, 'all_palette_names_translated', ! $allc, $allc ? 'English: ' . implode( ',', $allc ) : count( $names ) . ' names' );
+	}
 
 	$menu = $registry->is_registered( "$slug/menu" ) ? safe_render( $registry->get_registered( "$slug/menu" )['content'] ) : '';
 	chk( $r, 'menu_shows_persian_prices', false !== strpos( $menu, '۴۵٬۰۰۰' ), 'expects ۴۵٬۰۰۰' );

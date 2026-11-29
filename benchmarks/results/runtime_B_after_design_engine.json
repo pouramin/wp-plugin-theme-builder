@@ -1,0 +1,133 @@
+{
+  "plugin": "chai-ketab",
+  "ran_in_wordpress": true,
+  "exit_code": 0,
+  "php": "7.4.33",
+  "wp": "7.1.5",
+  "passed": 28,
+  "total": 28,
+  "i18n": {
+    "translated": 20,
+    "total": 20,
+    "untranslated": []
+  },
+  "is_rtl_in_fa": false,
+  "debug_log_plugin_lines": [],
+  "debug_log_total_lines": 0,
+  "debug_log_other_lines": [],
+  "checks": {
+    "theme_active": {
+      "pass": true,
+      "detail": "chai-ketab"
+    },
+    "is_block_theme": {
+      "pass": true,
+      "detail": ""
+    },
+    "six_templates_exist": {
+      "pass": true,
+      "detail": "404,archive,index,page,search,single"
+    },
+    "header_footer_parts": {
+      "pass": true,
+      "detail": "2 parts"
+    },
+    "templates_parse_no_freeform": {
+      "pass": true,
+      "detail": ""
+    },
+    "templates_reference_real_patterns": {
+      "pass": true,
+      "detail": "missing: "
+    },
+    "templates_render": {
+      "pass": true,
+      "detail": "6 rendered"
+    },
+    "pattern_hero_registered": {
+      "pass": true,
+      "detail": ""
+    },
+    "pattern_menu_registered": {
+      "pass": true,
+      "detail": ""
+    },
+    "pattern_contact_registered": {
+      "pass": true,
+      "detail": ""
+    },
+    "menu_has_four_prices": {
+      "pass": true,
+      "detail": "4 prices"
+    },
+    "hero_has_h1_and_button": {
+      "pass": true,
+      "detail": ""
+    },
+    "warm_palette_defined": {
+      "pass": true,
+      "detail": "14 colours"
+    },
+    "dark_variation_registered": {
+      "pass": true,
+      "detail": "1 variations"
+    },
+    "dark_palette_differs_from_light": {
+      "pass": true,
+      "detail": "light base #fbfaf6 / dark base #1f1e1c"
+    },
+    "preset_css_variables_emitted": {
+      "pass": true,
+      "detail": "link and on-primary presets in the global stylesheet"
+    },
+    "font_size_presets_emitted": {
+      "pass": true,
+      "detail": "display size preset"
+    },
+    "font_face_declared_in_head": {
+      "pass": true,
+      "detail": "looks for @font-face in wp_head"
+    },
+    "no_third_party_font_or_cdn_in_head": {
+      "pass": true,
+      "detail": ""
+    },
+    "debug_log_clean_for_theme": {
+      "pass": true,
+      "detail": "0 theme-related notices"
+    },
+    "locale_is_fa_IR": {
+      "pass": true,
+      "detail": "fa_IR"
+    },
+    "runtime_translation_100pct": {
+      "pass": true,
+      "detail": "20/20 strings return Persian at runtime"
+    },
+    "pattern_titles_translated": {
+      "pass": true,
+      "detail": "{\"hero\":\"بخش اصلی\",\"menu\":\"منو\",\"contact\":\"تماس\"}"
+    },
+    "theme_json_color_names_translated": {
+      "pass": true,
+      "detail": "پایه,سطح,ثانویه,متضاد,متن کم‌رنگ,حاشیه,اصلی,اصلی (شناور),متن روی رنگ اصلی,پیوند,موفقیت,هشدار,خطر,اطلاعات"
+    },
+    "variation_title_translated": {
+      "pass": true,
+      "detail": "تیره"
+    },
+    "font_size_names_translated": {
+      "pass": true,
+      "detail": "5 names"
+    },
+    "all_palette_names_translated": {
+      "pass": true,
+      "detail": "14 names"
+    },
+    "menu_shows_persian_prices": {
+      "pass": true,
+      "detail": "expects ۴۵٬۰۰۰"
+    }
+  },
+  "cli_tail": ""
+}

@@ -1,0 +1,81 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Dark",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Base",
+					"color": "#1f1e1c"
+				},
+				{
+					"slug": "surface",
+					"name": "Surface",
+					"color": "#312f2b"
+				},
+				{
+					"slug": "secondary",
+					"name": "Secondary",
+					"color": "#45443f"
+				},
+				{
+					"slug": "contrast",
+					"name": "Contrast",
+					"color": "#fbfaf6"
+				},
+				{
+					"slug": "contrast-muted",
+					"name": "Muted text",
+					"color": "#c6c4be"
+				},
+				{
+					"slug": "border",
+					"name": "Border",
+					"color": "#5b5954"
+				},
+				{
+					"slug": "primary",
+					"name": "Primary",
+					"color": "#e5886c"
+				},
+				{
+					"slug": "primary-hover",
+					"name": "Primary hover",
+					"color": "#f7b09b"
+				},
+				{
+					"slug": "on-primary",
+					"name": "On primary",
+					"color": "#1f1e1c"
+				},
+				{
+					"slug": "link",
+					"name": "Link",
+					"color": "#f7b09b"
+				},
+				{
+					"slug": "success",
+					"name": "Success",
+					"color": "#98d6a4"
+				},
+				{
+					"slug": "warning",
+					"name": "Warning",
+					"color": "#eabb79"
+				},
+				{
+					"slug": "danger",
+					"name": "Danger",
+					"color": "#ffaba1"
+				},
+				{
+					"slug": "info",
+					"name": "Info",
+					"color": "#94cbf9"
+				}
+			]
+		}
+	}
+}

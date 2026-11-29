@@ -2,6 +2,33 @@
 
 All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow SemVer.
 
+## [1.2.0] - 2026-11-29
+
+Optional pairing with the companion skill [`ui-ux-design-engine`](https://github.com/pouramin/ui-ux-design-engine).
+
+### Added
+- `scripts/tokens_to_theme_json.py`: applies a design-token set (`tokens.flat.json` from that skill's
+  `generate_tokens.py`) to a block theme: `theme.json` palette (keeps the scaffold's `base`, `contrast`,
+  `primary`, `secondary` slugs), font sizes, spacing sizes (slugs 30-60 equal the scaffold's values), link and
+  button styles, and a `styles/dark.json` variation. Refuses to write when any text pair is under 4.5:1; keeps font
+  families, layout, template parts and line height; idempotent; `--dry-run`.
+- `references/design-hand-off.md` and a short "Design work (optional companion)" paragraph in `SKILL.md`: when to hand
+  off, how to check the skill is installed, who decides what, the flow, and what is not mapped. Nothing changes
+  when the companion is not installed.
+- `assets/fa-glossary.json`: Persian for the 19 names the bridge creates (not reviewed by a native speaker).
+- `examples/theme-persian-cafe/after-design-engine/`: the café theme restyled from generated tokens, with its zip.
+- 18 tests for the bridge (`tests/test_tokens_bridge.py`, trimmed fixture of the real generator output).
+- `benchmarks/runtime/probe_theme_B.php`: extra checks that run only for themes with a `styles/` folder (dark
+  variation registered and translated, preset CSS variables, translated size and colour names). The earlier A/B
+  results are unaffected (re-run: still 21/21).
+
+### Verified
+Real WordPress 7.1.5 / PHP 7.4, `WP_DEBUG` on: the restyled theme passes 28/28 probe checks and 20/20 strings in
+Persian (`benchmarks/results/runtime_B_after_design_engine.json`); independent rubric 29/29.
+
+### Not verified
+Running the companion skill's rendered checks (responsive, axe, RTL) against a WordPress-served page.
+
 ## [1.1.0] - 2026-11-28
 
 First public package: the skill as audited, four bugs fixed, tests, benchmarks, and worked examples.

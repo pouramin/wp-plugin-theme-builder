@@ -30,3 +30,4 @@ Always: scaffold from `scripts/scaffold.py`, ship English + Persian (fa_IR) tran
 - Tool names differ between agents (Read/Write/Bash vs shell/apply_patch); the instructions only assume "read files, write files, run a command".
 - Network may be restricted: the only network use is the optional font fetch and web research for current docs. Everything else works offline.
 - Keep the folder name equal to the `name` field (`wp-plugin-theme-builder`).
+- Optional companion: install `ui-ux-design-engine` (https://github.com/pouramin/ui-ux-design-engine) next to this skill to get design direction, tokens and visual checks. In agents without a skill-invocation tool, `references/design-hand-off.md` says which of its files to read.

@@ -11,6 +11,14 @@ plugin-testimonials/                       theme-persian-cafe/
   after/dist/fa-testimonials-0.1.0.zip       after/dist/chai-ketab-0.1.0.zip
 ```
 
+## A third variant: the café theme restyled by the companion design skill
+
+`theme-persian-cafe/after-design-engine/` is the *after* theme with its palette, font sizes, spacing, link/button
+styles and a **Dark** style variation generated from tokens (`design-tokens/`, made with
+`ui-ux-design-engine`'s `generate_tokens.py --brand "#9a3412" --preset scandinavian --script arabic`) and applied with
+`scripts/tokens_to_theme_json.py`. It passes 28/28 checks in real WordPress (21 shared + 7 about the variation, preset
+variables and translated names). Look at it in the Site Editor: Styles -> Browse styles -> Dark.
+
 ## What differs
 
 | | before | after |

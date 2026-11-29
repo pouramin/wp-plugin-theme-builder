@@ -1,0 +1,20 @@
+/*
+Theme Name: Chai & Ketab
+Theme URI: https://github.com/pouramin/wp-plugin-theme-builder
+Author: pouramin
+Description: A warm block theme for a small bookshop cafe, built for Persian and English sites with full RTL support.
+Version: 0.1.0
+Requires at least: 6.5
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: chai-ketab
+Domain Path: /languages
+Tags: full-site-editing, block-patterns, rtl-language-support, translation-ready, custom-colors, wide-blocks
+*/
+
+/*
+ * Keep this file small: design lives in theme.json.
+ * Use logical properties (margin-inline-start, padding-inline, text-align: start)
+ * so one stylesheet serves English (LTR) and Persian (RTL).
+ */
