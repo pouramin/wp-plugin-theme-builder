@@ -5,6 +5,8 @@ concrete skill changes. This is a **small, read-only look at public demos**, not
 download, purchase or bot-check bypass was involved, and nothing from the products is copied: the repo keeps counts,
 not code, markup, CSS, text or screenshots, and product names are replaced by IDs (`P01`-`P13`).
 
+Follow-up on motion and loading effects: [`MOTION-STUDY.md`](MOTION-STUDY.md).
+
 ## Method
 
 * Catalogues: the Persian marketplaces rtl-theme.com and zhaket.com, and Envato Elements (WordPress).

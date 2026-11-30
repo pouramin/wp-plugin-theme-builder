@@ -1,0 +1,70 @@
+{
+  "runs": {
+    "classic_theme": {
+      "url": "WordPress 7.1.5 / PHP 7.4 (Playground), classic theme scaffolded with --motion; options preloader+cursor+smooth_anchors ON",
+      "pass": 23,
+      "of": 23,
+      "note": {
+        "counter_frames": [
+          "502",
+          "842",
+          "1049",
+          "1155",
+          "1194",
+          "1200"
+        ],
+        "marquee_deltas_px": [
+          -19,
+          19
+        ],
+        "parallax_px": [
+          0,
+          12
+        ]
+      }
+    },
+    "block_theme": {
+      "url": "same WordPress, block theme scaffolded with --motion; defaults",
+      "pass": 23,
+      "of": 23,
+      "note": {
+        "counter_frames": [
+          "471",
+          "822",
+          "1038",
+          "1150",
+          "1193",
+          "1200"
+        ],
+        "marquee_deltas_px": [
+          -19,
+          19
+        ],
+        "parallax_px": [
+          0,
+          12
+        ]
+      }
+    }
+  },
+  "also_watched_by_hand_in_the_same_session": {
+    "preloader_timeline_normal": "up at ~60 ms, fading from ~450 ms, hidden ~600 ms, removed from the DOM ~1.1 s (never waits for window load)",
+    "preloader_timeline_motion_js_blocked": "CSS fail-safe lifts the curtain at 1.5 s, hidden by ~2.0 s",
+    "cursor_ring": "follows pointermove, grows over links (synthetic pointer events)",
+    "smooth_anchors": "html scroll-behavior computed as smooth when the option is on",
+    "dir_on_html_element": "iframe with html lang=fa dir=rtl: slide start +40px (from the right), wipe inset(0 0 0 100%), marquee moves right; with dir=ltr the exact opposite",
+    "persian_letter_splitting_measured": "the same word is 160 px wide whole and 220 px wide when each letter is an inline-block span (joined forms lost)"
+  },
+  "how_run": "benchmarks/motion/browser_checks.js pasted/evaluated in the page (tab visible), assets/motion/demo.html as page content",
+  "not_covered": [
+    "how it looks (no visual regression run; one screenshot of the Persian heading was inspected by eye)",
+    "a real OS-level reduced-motion setting (matchMedia override + media query forced on)",
+    "touch devices",
+    "Elementor editor and Elementor Pro",
+    "Safari and Firefox (run in a Chromium-based pane only)"
+  ],
+  "harness_bugs_found_and_fixed_on_the_way": [
+    "parallax value parsed as null when translate was the single token '0px'",
+    "smooth anchors made scrollIntoView/scrollBy asynchronous, so checks sampled mid-scroll; now forced instant"
+  ]
+}

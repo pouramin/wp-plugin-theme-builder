@@ -2,6 +2,44 @@
 
 All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow SemVer.
 
+## [1.4.0] - 2026-11-30
+
+Scroll and loading effects, learned from marketplace demos and built without their problems. See `docs/MOTION-STUDY.md`.
+
+### Added
+- **`scaffold.py classic-theme|block-theme --motion`**: copies `assets/motion/{motion.css,motion.js}` and `inc/motion.php`
+  into the theme and loads it from `functions.php`. Effects are CSS classes, so a client can use them from Elementor's
+  CSS Classes field or the block editor's Additional CSS class(es): scroll reveal (fade, rise, slide from the inline
+  start/end, zoom, stagger), image wipe (`clip-path`), text reveal by word, line or (Latin only) letter, counters,
+  marquee, parallax, magnetic button, typed text. Options through one filter (`<prefix>_motion`): custom cursor,
+  preloader, native smooth anchors, all off by default. About 6 KB CSS and 12 KB JS unminified, no library, no jQuery,
+  loaded in the footer with `defer`.
+- **Safety rules built in**: content stays visible without JavaScript (hidden states only under `html.has-motion`, a CSS
+  fail-safe at 2.5 s if the script never starts); `prefers-reduced-motion` turns everything off in three layers; no
+  motion in the Customizer preview or Elementor's editor/preview; Persian text is never split into letters
+  (`.mo-chars` falls back to words); every horizontal offset multiplies by `--mo-dir` so slides, wipes and marquees
+  mirror in RTL; counters and typed text follow the element's `lang` (Persian digits on a Persian block); the
+  preloader never waits for `window.load` and lifts itself by 1.5 s with CSS alone.
+- `references/motion-effects.md`, `assets/motion/demo.html` (every effect, English and Persian), `docs/MOTION-STUDY.md`,
+  `benchmarks/market/effects.js` + `effects_summary.json` (anonymised: three Envato Elements demos),
+  `benchmarks/motion/browser_checks.js` (23 browser checks) and `benchmarks/results/motion_browser.json`.
+- 10 tests (`tests/test_themes.py::MotionModule`); CI lints the generated `inc/motion.php` and runs `node --check` on `motion.js`.
+- SKILL.md: a motion row in Step 1 and Step 2, the `--motion` flag in Step 3.
+
+### Verified
+Real WordPress 7.1.5 / PHP 7.4 in a visible browser pane: `browser_checks.js` **23/23 on a classic theme and 23/23 on a
+block theme**; the preloader's timeline (gone by about 1.1 s; by 2 s with `motion.js` blocked), the cursor ring and
+smooth anchors were watched separately. Both scaffolds pass `check_project.py` with 0 errors and 0 warnings; PHP 7.4 and
+8.3 parse all 15 files; 55 tests pass.
+Two bugs were found by running it and fixed: counters used the page language instead of the element's, and the harness
+mis-measured under smooth scrolling.
+
+### Not verified
+How the effects look (timing, easing and distances are defaults, not designed); a real OS-level reduced-motion setting
+(emulated); touch devices; Safari and Firefox; Elementor's editor and Elementor Pro; performance on long pages. Not
+built: pinned/scrubbed timelines, horizontal scroll-jacking, inertial smooth scrolling, page transitions, WebGL (reasons
+in `references/motion-effects.md`). GSAP is not bundled (proprietary no-charge license, not GPL).
+
 ## [1.3.0] - 2026-11-30
 
 Two proposals from `docs/MARKET-STUDY.md`: Elementor-ready classic and child themes, and Persian digits by font.

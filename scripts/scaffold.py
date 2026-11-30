@@ -7,7 +7,7 @@ Usage:
     python3 scaffold.py <type> --name "My Plugin" [--slug my-plugin] [--out DIR]
                         [--author NAME] [--description TEXT] [--uri URL]
                         [--prefix my_plugin] [--no-i18n] [--no-font]
-                        [--digits fa] [--fd-weights 400,500,700] [--parent parent-slug]
+                        [--digits fa] [--fd-weights 400,500,700] [--parent parent-slug] [--motion]
 
     type: plugin | elementor-addon | block-theme | classic-theme | child-theme
 
@@ -132,6 +132,34 @@ def apply_digits_fa(dst, kind, weights):
         fh.write(css)
 
 
+MOTION_FILES = (("motion.css", os.path.join("assets", "motion", "motion.css")),
+                ("motion.js", os.path.join("assets", "motion", "motion.js")),
+                ("motion.php", os.path.join("inc", "motion.php")))
+
+
+def apply_motion(dst, tokens):
+    """Copy the motion module (assets/motion/) into a theme and load it from functions.php."""
+    src_dir = os.path.abspath(os.path.join(HERE, "..", "assets", "motion"))
+    for src_name, rel in MOTION_FILES:
+        target = os.path.join(dst, rel)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(os.path.join(src_dir, src_name), encoding="utf-8") as fh:
+            body = fh.read()
+        for k, v in tokens.items():
+            body = body.replace(k, v)
+        with open(target, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(body)
+    fn = os.path.join(dst, "functions.php")
+    with open(fn, encoding="utf-8") as fh:
+        php = fh.read()
+    line = "require_once get_template_directory() . '/inc/motion.php';\n"
+    marker = "defined( 'ABSPATH' ) || exit;\n"
+    if line not in php and marker in php:
+        php = php.replace(marker, marker + "\n" + line, 1)
+        with open(fn, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(php)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("type", choices=TYPES)
@@ -150,6 +178,9 @@ def main():
                     help="themes: 'fa' also bundles Vazirmatn Farsi-Digits, used only on Persian pages")
     ap.add_argument("--fd-weights", default="400,500,700", help="Farsi-Digits weights to bundle with --digits fa")
     ap.add_argument("--parent", help="child-theme: folder slug of the parent theme (its Template: value)")
+    ap.add_argument("--motion", action="store_true",
+                    help="themes: add the motion module (scroll reveal, image wipe, text reveal, counters, marquee, parallax, "
+                         "magnetic/cursor, typed text, optional preloader); effects switch on by CSS class")
     a = ap.parse_args()
 
     slug = a.slug or slugify(a.name)
@@ -203,6 +234,13 @@ def main():
     os.makedirs(os.path.join(dst, "languages"), exist_ok=True)
 
     print(f"created {a.type}: {dst}")
+    if a.motion:
+        if a.type in FONT_TYPES:
+            apply_motion(dst, tokens)
+            print("motion: assets/motion/{motion.css,motion.js} + inc/motion.php (classes .mo-*; references/motion-effects.md)")
+        else:
+            print(f"warn: --motion applies to block-theme and classic-theme; ignored for {a.type} "
+                  "(a child theme inherits the parent's motion module)")
     if a.type in FONT_TYPES:
         use_fd = a.digits == "fa"
         if use_fd:

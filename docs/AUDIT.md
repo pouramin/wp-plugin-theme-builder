@@ -19,6 +19,7 @@ the classic and child themes).
 | Block-theme scaffold | Strong (Windows font fetch was broken, now fixed) | 21/21 runtime checks; all 6 templates + patterns render |
 | Elementor addon scaffold | Unproven | Lints on PHP 7.4 and passes the static checker; **never run with Elementor installed** |
 | Classic and child themes (Elementor-ready) | Good (added in 1.3.0) | Run in WordPress with Elementor installed: 52/52 and 53/53; the Theme Builder (Pro) location path is untested |
+| Motion module (`--motion`, added in 1.4.0) | Good for what it covers; looks unreviewed | 23/23 browser checks on a classic and a block theme (reveals, Persian-safe text splitting, RTL direction, fail-safes, reduced motion); nobody has judged how it looks, and pinned/scrubbed/inertial scrolling is deliberately not built |
 | Gutenberg blocks, Elementor import JSON/kits | Docs only | No scaffold, no templates, no checks |
 | Static checker (`check_project.py`) | Fair | Caught 16 of 31 injected defects |
 | Verification story | Good intent, no tooling | Tells you to run WordPress; ships nothing to do it (added here) |

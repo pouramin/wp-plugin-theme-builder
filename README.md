@@ -36,7 +36,7 @@ Measured in real WordPress 7.1.5 / PHP 7.4 with `WP_DEBUG` on - details, caveats
 | Piece | Where | What it does |
 |---|---|---|
 | Workflow | [`SKILL.md`](SKILL.md) | 7 steps: understand -> architecture -> scaffold -> implement -> localise -> verify/package -> report. 10 rules that decide whether WordPress code is correct |
-| Scaffolds | `assets/templates/` | **plugin** (settings page, shortcode, uninstall), **block-theme** (templates, parts, patterns, Vazirmatn), **classic-theme** (PHP templates that work with Elementor Theme Builder locations and without it), **child-theme**, **elementor-addon** (widget, dependency guard). Themes take `--digits fa` for Persian digits on Persian pages |
+| Scaffolds | `assets/templates/` | **plugin** (settings page, shortcode, uninstall), **block-theme** (templates, parts, patterns, Vazirmatn), **classic-theme** (PHP templates that work with Elementor Theme Builder locations and without it), **child-theme**, **elementor-addon** (widget, dependency guard). Themes take `--digits fa` for Persian digits on Persian pages and `--motion` for scroll effects (reveals, image wipe, text reveal, counters, marquee, parallax, cursor, optional preloader; no library, RTL-aware, off for reduced motion) |
 | i18n tool | `scripts/i18n_tool.py` | `.pot` -> `.po` merge -> `.mo` compile, with no `gettext`/WP-CLI. Extracts `__()`, `_x()`, `_n()`, `theme.json`, `block.json`, pattern and plugin headers |
 | Checker | `scripts/check_project.py` | Fast static pass: headers, text domain, ABSPATH guard, escaping, REST `permission_callback`, RTL-unsafe CSS, translation completeness, placeholders, Persian orthography |
 | Packager | `scripts/package_zip.py` | Installable zip, dev files excluded, runs the checker first |

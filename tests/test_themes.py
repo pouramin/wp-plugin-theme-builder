@@ -202,5 +202,111 @@ class PluralSeeding(Tmp):
         self.assertEqual(tr.ngettext("%s comment", "%s comments", 3), "%s دیدگاه")
 
 
+MOTION = os.path.join(ROOT, "assets", "motion")
+
+
+def css_rules(text):
+    """(selector, body) pairs of a stylesheet, comments removed, at-rule wrappers flattened (good enough for these checks)."""
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return [(m.group(1).strip(), m.group(2)) for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", text)]
+
+
+class MotionModule(Tmp):
+    """Structure of the opt-in motion module. What it does in a browser is checked by hand/benchmarks, not here."""
+
+    def test_classic_theme_gets_the_module_and_stays_clean(self):
+        d = self.scaffold("classic-theme", "mo-classic", "--no-font", "--motion")
+        for f in ("assets/motion/motion.css", "assets/motion/motion.js", "inc/motion.php"):
+            self.assertTrue(os.path.isfile(os.path.join(d, f)), f)
+        fn = rd(os.path.join(d, "functions.php"))
+        self.assertEqual(fn.count("inc/motion.php"), 1)
+        php = rd(os.path.join(d, "inc", "motion.php"))
+        self.assertNotIn("__PREFIX__", php)
+        self.assertNotIn("__SLUG__", php)
+        self.assertIn("function mo_classic_motion_options", php)
+        r = run("check_project.py", d)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("0 error(s), 0 warning(s)", r.stdout)
+
+    def test_block_theme_gets_the_module(self):
+        d = self.scaffold("block-theme", "mo-block", "--no-font", "--motion")
+        self.assertIn("inc/motion.php", rd(os.path.join(d, "functions.php")))
+        self.assertTrue(os.path.isfile(os.path.join(d, "assets", "motion", "motion.js")))
+        r = run("check_project.py", d)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_off_by_default_and_ignored_for_child_themes(self):
+        d = self.scaffold("classic-theme", "mo-plain", "--no-font")
+        self.assertFalse(os.path.exists(os.path.join(d, "assets", "motion")))
+        self.assertNotIn("motion", rd(os.path.join(d, "functions.php")))
+        r = run("scaffold.py", "child-theme", "--name", "Mo Child", "--slug", "mo-child", "--parent", "mo-plain",
+                "--out", self.tmp, "--motion")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("ignored for child-theme", r.stdout)
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, "mo-child", "assets", "motion")))
+
+    def test_hidden_states_exist_only_under_has_motion(self):
+        """Content must stay visible without JavaScript: every rule that hides something is gated by html.has-motion."""
+        hiding = re.compile(r"opacity\s*:\s*0\s*;|clip-path\s*:\s*inset\(0 100%|clip-path\s*:\s*inset\(0 0 0 100%")
+        bad = []
+        for sel, body in css_rules(rd(os.path.join(MOTION, "motion.css"))):
+            if sel in ("from", "to") or sel.endswith("%"):
+                continue  # keyframe steps (the preloader's own fade-out)
+            if hiding.search(body) and "has-motion" not in sel and ".mo-cursor" not in sel and ".mo-preloader" not in sel:
+                bad.append(sel)
+        self.assertEqual(bad, [])
+
+    def test_every_horizontal_offset_goes_through_the_direction_variable(self):
+        css = re.sub(r"/\*.*?\*/", "", rd(os.path.join(MOTION, "motion.css")), flags=re.S)
+        for m in re.finditer(r"translate\s*:\s*([^;]+);", css):
+            first = m.group(1).split()[0]
+            if first not in ("0", "none"):
+                self.assertIn("--mo-dir", m.group(1), m.group(0))
+        for m in re.finditer(r"translateX\(([^;]+)\)", css):
+            self.assertIn("--mo-dir", m.group(0))
+        self.assertIn('[dir="rtl"]', css)
+        self.assertIn("--mo-dir: -1", css)
+
+    def test_stylesheet_has_no_physical_left_right(self):
+        css = re.sub(r"/\*.*?\*/", "", rd(os.path.join(MOTION, "motion.css")), flags=re.S)
+        physical = re.findall(r"(?:margin|padding|border)-(?:left|right)|(?:^|[;{\s])(?:left|right)\s*:|text-align\s*:\s*(?:left|right)|float\s*:", css)
+        self.assertEqual(physical, [])
+
+    def test_reduced_motion_is_handled_in_css_js_and_the_inline_script(self):
+        self.assertIn("prefers-reduced-motion: reduce", rd(os.path.join(MOTION, "motion.css")))
+        js = rd(os.path.join(MOTION, "motion.js"))
+        self.assertIn("prefers-reduced-motion: reduce", js)
+        self.assertIn("elementor-(editor-active|editor-preview)", js)
+        php = rd(os.path.join(MOTION, "motion.php"))
+        self.assertIn("prefers-reduced-motion: reduce", php)
+        self.assertIn("elementor-preview", php)
+        self.assertIn("is_customize_preview", php)
+
+    def test_persian_text_is_never_split_into_letters(self):
+        js = rd(os.path.join(MOTION, "motion.js"))
+        m = re.search(r"NON_LATIN_SAFE = .*?return (/.*?/u);", js, re.S)
+        self.assertTrue(m, "letter splitting must be guarded by a script allow-list")
+        allow = m.group(1)
+        self.assertIn("Script=Latin", allow)
+        self.assertNotIn("Arabic", allow)
+        self.assertIn("canSplitChars", js)
+        self.assertIn("Intl.NumberFormat", js)
+        self.assertIn("Intl.Segmenter", js)
+
+    def test_script_is_deferred_and_the_heavy_options_are_off(self):
+        php = rd(os.path.join(MOTION, "motion.php"))
+        self.assertIn("'strategy'  => 'defer'", php)
+        for key in ("preloader", "cursor", "smooth_anchors"):
+            self.assertRegex(php, r"'%s'\s*=>\s*false" % key)
+        self.assertIn("'enabled'        => true", php)
+
+    def test_demo_page_only_uses_classes_the_module_defines(self):
+        demo = rd(os.path.join(MOTION, "demo.html"))
+        used = set(re.findall(r"\bmo-[a-z0-9-]+", demo))
+        defined = rd(os.path.join(MOTION, "motion.css")) + rd(os.path.join(MOTION, "motion.js"))
+        for cls in sorted(used):
+            self.assertIn(cls, defined, cls)
+
+
 if __name__ == "__main__":
     unittest.main()

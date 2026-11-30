@@ -1,0 +1,54 @@
+{
+  "_about": "Anonymised results of benchmarks/market/effects.js on three Envato Elements WordPress theme demos (2026-11-30). No product names, URLs, code, markup or text. Rows M01-M03 are not the P01-P13 rows of summary.json.",
+  "_limits": [
+    "3 demos, chosen because they are known for motion (a portfolio, an agency, a shop), not random",
+    "script and stylesheet scans cover only the first 16 same-origin files of each kind, so keyword counts are a lower bound (M01 listed 33 scripts, M03 63)",
+    "DOM class counts are more reliable than keyword counts; both are front end only",
+    "load timings were taken in a throttled pane and are NOT reported (one demo measured 0.85 s first paint on a warm re-run and about 8 s cold)"
+  ],
+  "rows": [
+    {
+      "id": "M01", "kind": "creative portfolio theme", "architecture": "classic + Elementor + a header/footer plugin + a companion core plugin",
+      "libraries": {"gsap": "3.11.4", "ScrollTrigger": true, "SplitText": true, "ScrollSmoother": true, "ScrollToPlugin": true, "wow": true, "typed": true, "swiper": true, "jquery": "3.7.1"},
+      "dom": {"wow_classes": 41, "fade_or_reveal_classes": 59, "split_text_nodes": 2, "counter_nodes": 1, "cursor_follower": 11, "hover_image_reveal": 9, "preloader": 2, "smooth_scroll_wrapper": 2},
+      "scripts_listed": 33, "scripts_scanned": 16, "js_files_total_kb_scanned": 816,
+      "css": {"keyframes": 78, "transitions": 140, "clip_path": 1, "sticky": 13, "reduced_motion_query": 36, "scroll_timeline": 0},
+      "behaviour": "full-screen preloader (animated letters + four curtain panels) was still visible when the load event fired; inertial smooth scrolling through a wrapper",
+      "reduced_motion_in_theme_js": 1
+    },
+    {
+      "id": "M02", "kind": "creative agency theme", "architecture": "classic + Elementor",
+      "libraries": {"gsap": "3.11.2", "ScrollTrigger": false, "swiper": false, "jquery": "3.7.1"},
+      "dom": {"elementor_marquee_or_ticker": 3, "marquee_nodes": 3, "cursor_follower": 2, "lottie_or_canvas": 1},
+      "scripts_listed": 18, "scripts_scanned": 16, "js_files_total_kb_scanned": 1212,
+      "css": {"keyframes": 8, "transitions": 99, "clip_path": 1, "mix_blend": 5, "reduced_motion_query": 3},
+      "js_keywords": {"marquee": 38, "mousemove_handlers": 13, "cursor_follow": 2, "horizontal_scroll": 6, "scrolltrigger_use": 1, "preloader": 3},
+      "reduced_motion_in_theme_js": 2
+    },
+    {
+      "id": "M03", "kind": "shop / landing theme", "architecture": "classic + Elementor",
+      "libraries": {"gsap": null, "anime": true, "swiper": true, "slick": true, "jquery": "3.7.1"},
+      "dom": {"elementor_entrance": 20, "animate_css_classes": 6, "fade_or_reveal_classes": 6, "counter_nodes": 1},
+      "scripts_listed": 63, "scripts_scanned": 16, "js_files_total_kb_scanned": 860,
+      "css": {"keyframes": 46, "transitions": 107, "clip_path": 3, "reduced_motion_query": 1},
+      "js_keywords": {"gsap_calls": 122, "lerp_or_raf": 48, "clip_path_anim": 5, "preloader": 14, "pin": 1, "horizontal_scroll": 10},
+      "reduced_motion_in_theme_js": 0
+    }
+  ],
+  "effect_families_seen": {
+    "entrance_on_scroll (fade/slide)": ["M01", "M03"],
+    "text_split_reveal": ["M01"],
+    "image_reveal_clip_path": ["M01", "M03"],
+    "counters": ["M01", "M03"],
+    "marquee_ticker": ["M02"],
+    "custom_cursor": ["M01", "M02"],
+    "preloader (in the DOM)": ["M01"],
+    "preloader (mentioned in scripts only)": ["M02", "M03"],
+    "inertial_smooth_scroll": ["M01"],
+    "pinned_or_horizontal_scroll (script keyword hits only)": ["M02", "M03"],
+    "hover_image_reveal": ["M01"],
+    "typed_text": ["M01"],
+    "parallax": [],
+    "css_scroll_driven_animation (animation-timeline)": []
+  }
+}
