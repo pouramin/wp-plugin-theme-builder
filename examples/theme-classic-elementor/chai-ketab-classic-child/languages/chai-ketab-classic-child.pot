@@ -1,0 +1,17 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: chai-ketab-classic-child\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Generator: wp-plugin-theme-builder i18n_tool\n"
+
+#: style.css
+msgid "Chai & Ketab Classic Child"
+msgstr ""
+
+#: style.css
+msgid "Child theme of Chai & Ketab Classic."
+msgstr ""
+

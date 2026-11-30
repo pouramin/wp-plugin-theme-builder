@@ -2,7 +2,7 @@
 
 Contents: 1 When to use · 2 Structure · 3 theme.json · 4 Templates & parts · 5 Patterns (where translatable text lives) · 6 Style variations · 7 Persian/RTL specifics · 8 Newer features · 9 Validation
 
-Default choice for "make me a WordPress theme/template". Start from `scripts/scaffold.py block-theme` (templates for index, page, single, archive, search, 404; header/footer parts; hero/no-results/not-found patterns; Vazirmatn font; Persian translation).
+The choice when no page builder is wanted (Site Editor, patterns, style variations). If the client edits with Elementor or sells on a marketplace, read `classic-and-child-themes.md` first: marketplace demos in a small study were Elementor-based, not block themes. Start from `scripts/scaffold.py block-theme` (templates for index, page, single, archive, search, 404; header/footer parts; hero/no-results/not-found patterns; Vazirmatn font; Persian translation). Add `--digits fa` for a Persian site whose numbers should show as Persian digits (adds a scoped "Vazirmatn FD" font family; `i18n-persian-rtl.md` section 6).
 
 ## 1. When block theme vs classic
 

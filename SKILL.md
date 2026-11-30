@@ -15,11 +15,12 @@ Infer from the request; ask **one** short batch of questions only when a wrong g
 
 | Decide | Default if unspecified |
 |---|---|
-| Deliverable | Plugin for behaviour, **block theme** for design, Elementor addon only if Elementor is named |
+| Deliverable | Plugin for behaviour, a theme for design (see the next row), Elementor addon only if Elementor is named |
+| Theme architecture | **Ask once** when the theme is for a client, will be sold, or will be edited by a non-developer: *"Elementor-based (a classic theme that works with Elementor and without it) or a block theme (Site Editor, no page builder)?"* If you cannot ask: **classic theme** when the request mentions Elementor, a page builder, a client who edits visually or a marketplace; otherwise **block theme**. "Child theme of X" means the `child-theme` scaffold. (A small look at 9 marketplace demos found 8 on Elementor and none on block themes; study in the project repository, `docs/MARKET-STUDY.md`.) |
 | Name / slug / prefix | Slug = kebab-case folder = text domain; prefix = snake_case, 4+ chars |
 | Languages | UI strings in English source + Persian `fa_IR` shipped; RTL supported |
 | Site *content* multilingual? | No. If yes (two-language site): Polylang/WPML/TranslatePress integration, see `references/external-plugins.md` |
-| Jalali (Shamsi) dates / Persian digits | Off, but offered as a setting when dates or numbers are shown |
+| Jalali (Shamsi) dates / Persian digits | Off, but offered as a setting when dates or numbers are shown. For a Persian *theme*, `scaffold.py --digits fa` bundles Vazirmatn's Farsi-Digits build and applies it only on Persian pages (`references/i18n-persian-rtl.md` section 6) |
 | Min versions | WP 6.5+, PHP 7.4+ (raise PHP to 8.0+ when the user does not need legacy hosts); check current minimums online if you can |
 | Distribution | Private/client use; follow wordpress.org guidelines anyway (GPL, no tracking, no remote code) |
 
@@ -30,8 +31,8 @@ Elementor "templates" can mean three different things; confirm which when unclea
 | Task | Read |
 |---|---|
 | Any plugin (CPT, settings, REST, cron, DB, shortcode, WooCommerce hooks) | `references/plugin-development.md` |
-| Theme, patterns, templates, style variations (default for design work) | `references/block-theme-development.md` |
-| PHP-template/classic theme, child theme of an existing theme | `references/classic-and-child-themes.md` |
+| Block theme: patterns, templates, style variations (no page builder) | `references/block-theme-development.md` |
+| Classic (PHP-template) theme that works with Elementor, or a child theme of an existing theme | `references/classic-and-child-themes.md` |
 | Custom Gutenberg blocks (static, dynamic, interactive) | `references/gutenberg-blocks.md` |
 | Elementor widgets, controls, templates, kits | `references/elementor-addons.md` |
 | Using/extending another plugin (Elementor, WooCommerce, ACF, Polylang, WPML, Parsidate) | `references/external-plugins.md` |
@@ -50,9 +51,12 @@ python3 $SKILL/scripts/scaffold.py plugin          --name "Acme Hello"  --slug a
         --author "Acme" --description "..." --name-fa "..." --description-fa "..."
 python3 $SKILL/scripts/scaffold.py elementor-addon --name "Acme Widgets" --slug acme-widgets --out ./build
 python3 $SKILL/scripts/scaffold.py block-theme     --name "Acme Theme"  --slug acme-theme  --out ./build
+python3 $SKILL/scripts/scaffold.py classic-theme   --name "Acme Classic" --slug acme-classic --out ./build   # Elementor-ready
+python3 $SKILL/scripts/scaffold.py child-theme     --name "Acme Child"  --slug acme-child  --parent acme-classic --out ./build
+#   themes only: add  --digits fa  for Persian digits on Persian pages (bundles Vazirmatn Farsi-Digits)
 ```
 
-Each scaffold gives a working skeleton (settings page + shortcode / Elementor widget / full block theme with patterns), `readme.txt`, and generated `languages/` files. The block-theme scaffold also fetches the Vazirmatn font through npm when the network allows. If the user's request is small (one hook, one shortcode), still scaffold, then delete what is unneeded; the main file header, autoloader, and i18n wiring are the valuable parts.
+Each scaffold gives a working skeleton (settings page + shortcode / Elementor widget / full block theme with patterns / classic theme with Elementor Theme Builder locations and plain fallbacks / child theme), `readme.txt`, and generated `languages/` files. The two font-bearing themes (block and classic) also fetch the Vazirmatn font through npm when the network allows. If the user's request is small (one hook, one shortcode), still scaffold, then delete what is unneeded; the main file header, autoloader, and i18n wiring are the valuable parts.
 
 ## Step 4 - Implement the user's features
 

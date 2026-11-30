@@ -160,6 +160,22 @@ def check_css(root, rel, p, has_rtl_file):
         add("info", rel, 0, f"... {hits - 5} more physical left/right declarations")
 
 
+def check_classic_text(root):
+    """Visible text typed straight into a PHP template cannot be translated with a .po file."""
+    for p_, rel in walk(root):
+        if not rel.endswith(".php") or rel.startswith(("languages/", "inc/")):
+            continue
+        body = read(p_)
+        body = re.sub(r"<\?(?:php|=).*?(?:\?>|\Z)", " ", body, flags=re.S)
+        body = re.sub(r"<(script|style)\b.*?</\1>", " ", body, flags=re.S | re.I)
+        body = re.sub(r"<!--.*?-->", " ", body, flags=re.S)
+        for line in re.sub(r"<[^>]+>", "\n", body).splitlines():
+            text = re.sub(r"&#?\w+;", "", line).strip()
+            if re.search(r"[A-Za-z؀-ۿ]{3}", text):
+                add("warn", rel, 0, f"hard-coded visible text {text[:40]!r}: wrap it in esc_html_e( '...', 'domain' ) so a .po file can translate it")
+                break
+
+
 def check_theme(root):
     tj = os.path.join(root, "theme.json")
     is_block = os.path.isdir(os.path.join(root, "templates")) or os.path.isfile(tj)
@@ -194,8 +210,12 @@ def check_theme(root):
                 text_nodes = [x.strip() for x in re.findall(r">([^<>]+)<", body) if re.search(r"[A-Za-z؀-ۿ]{3}", x)]
                 if text_nodes:
                     add("warn", rel, 0, f"hard-coded visible text {text_nodes[0][:40]!r}: move to a PHP pattern with esc_html__() and reference it with <!-- wp:pattern -->; .po files cannot translate raw template text")
+    elif header(read(os.path.join(root, "style.css"))[:8192], "Template"):
+        pass  # a child theme inherits index.php and the other templates from its parent
     elif not os.path.isfile(os.path.join(root, "index.php")):
         add("error", "index.php", 0, "classic themes require index.php")
+    if not is_block:
+        check_classic_text(root)
     if not any(f in os.listdir(root) for f in ("screenshot.png", "screenshot.jpg")):
         add("info", "screenshot.png", 0, "no screenshot (1200x900) for the theme picker")
 

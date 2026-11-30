@@ -19,6 +19,15 @@ styles and a **Dark** style variation generated from tokens (`design-tokens/`, m
 `scripts/tokens_to_theme_json.py`. It passes 28/28 checks in real WordPress (21 shared + 7 about the variation, preset
 variables and translated names). Look at it in the Site Editor: Styles -> Browse styles -> Dark.
 
+## A fourth variant: a classic, Elementor-ready theme and its child
+
+`theme-classic-elementor/` holds `chai-ketab-classic` (built with `scaffold.py classic-theme ... --digits fa`) and
+`chai-ketab-classic-child` (`child-theme --parent chai-ketab-classic`), with zips in `dist/`. They were run in real
+WordPress with Elementor installed from wordpress.org: **52/52** for the theme, **53/53** for the child (parent stylesheet
+first, templates inherited), **48/48** with no builder. Not exercised: Elementor Pro's Theme Builder locations (Pro is not
+installable here), so only the plain fallbacks ran. With Pro, the Theme Builder can replace the header, footer, single,
+archive and 404 layouts.
+
 ## What differs
 
 | | before | after |

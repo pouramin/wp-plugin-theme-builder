@@ -75,6 +75,8 @@ Template Kits (a zip with `manifest.json`, `templates/*.json`, preview images) f
 
 Programmatic template creation inside a plugin: register as an Elementor library post (`elementor_library`) by importing the JSON with the Templates Manager API of the installed Elementor version; read its source/docs first as the method signatures change.
 
+**Not an addon: an Elementor-ready *theme*.** If the user wants a theme that Elementor's Theme Builder (Pro) can take over for header, footer, single, archive and 404 layouts, that is a classic theme with registered locations, not a widget addon: `scaffold.py classic-theme` and `classic-and-child-themes.md` section 3.
+
 ## 7. Pro, dynamic tags, skins
 
 Don't require Elementor Pro unless the user does; check `defined( 'ELEMENTOR_PRO_VERSION' )` and degrade gracefully. Dynamic tags: extend `\Elementor\Core\DynamicTags\Tag` and register on `elementor/dynamic_tags/register`. Skins extend `Skin_Base`. Theme Builder locations/conditions belong to Pro. Never bundle Pro code or copy proprietary assets.

@@ -1,0 +1,92 @@
+{
+  "sample": {
+    "demos": 13,
+    "wp_theme_front_ends": 9,
+    "persian_rtl_wp_themes": 7,
+    "not_wordpress_front_ends": [
+      [
+        "P08",
+        "spa"
+      ],
+      [
+        "P09",
+        "static"
+      ],
+      [
+        "P10",
+        "static"
+      ],
+      [
+        "P13",
+        "static"
+      ]
+    ]
+  },
+  "architecture_wp_themes": {
+    "block_theme": 0,
+    "elementor": 8,
+    "wpbakery": 1,
+    "woocommerce": 7,
+    "child_theme_seen": 1,
+    "companion_plugin_seen": 3,
+    "plugins_enqueued_median": 3,
+    "plugins_enqueued_max": 14
+  },
+  "rtl_persian_wp_themes": {
+    "dir_rtl_and_body_rtl": 7,
+    "rtl_stylesheet_files_all_css_median": 4,
+    "theme_own_css": {
+      "theme_ships_an_rtl_stylesheet": 5,
+      "theme_rtl_files_median": 1,
+      "theme_rtl_files_max": 6,
+      "more_physical_than_logical": 6,
+      "more_logical_than_physical": 1,
+      "zero_logical_declarations": 2
+    },
+    "all_loaded_css_incl_third_party": {
+      "more_physical_than_logical": 6,
+      "zero_logical_declarations": 2
+    },
+    "html_lang_missing_or_not_bcp47": 2
+  },
+  "fonts_persian_wp_themes": {
+    "self_hosted_persian_font_not_vazirmatn": 7,
+    "vazirmatn": 0,
+    "persian_digits_font_build_in_use": 3,
+    "google_fonts_used": 0,
+    "any_third_party_host": 2
+  },
+  "vazirmatn_anywhere": 3,
+  "persian_content": {
+    "jalali_month_names_in_visible_text": 5
+  },
+  "weight_wp_themes": {
+    "requests_median": 91,
+    "requests_min": 35,
+    "requests_max": 173,
+    "transfer_kb_median_where_visible": 2104,
+    "dom_nodes_median": 2541,
+    "dom_nodes_max": 7012
+  },
+  "libraries_wp_themes": {
+    "jquery": 9,
+    "swiper": 7
+  },
+  "quality_signals_wp_themes": {
+    "no_h1_on_home": 6,
+    "no_main_landmark": 3,
+    "skip_link": 2
+  },
+  "envato_declared": {
+    "_note": "Vendor-declared tags in the titles of 5 Envato Elements theme pages (not verified on the demos). Counts out of 5.",
+    "n": 5,
+    "Bootstrap": 5,
+    "Elementor": 3,
+    "Elementor Pro": 3,
+    "WooCommerce": 3,
+    "WPML": 3,
+    "Gutenberg": 2,
+    "Block Editor": 1,
+    "Gravity Forms": 1
+  }
+}

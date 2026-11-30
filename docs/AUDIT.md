@@ -10,14 +10,16 @@ ship in Persian and English*, it measurably delivers what a bare prompt does not
 with the right contexts, an installable zip, a bundled licensed Persian font, and string coverage that is
 100 % at runtime. It does **not** make the PHP itself safer or better than a careful baseline (both builds
 passed every security probe), and its own checker is blind to about half of the defect classes its rules
-warn about. Of six advertised deliverable types, three have working scaffolds.
+warn about. Of seven deliverable types, five now have working scaffolds (as received: three of six; 1.3.0 added
+the classic and child themes).
 
 | Area | Rating | One-line reason |
 |---|---|---|
 | Plugin scaffold + Persian i18n pipeline | Strong | 39/39 runtime checks, 29/29 strings translated in real WordPress |
 | Block-theme scaffold | Strong (Windows font fetch was broken, now fixed) | 21/21 runtime checks; all 6 templates + patterns render |
 | Elementor addon scaffold | Unproven | Lints on PHP 7.4 and passes the static checker; **never run with Elementor installed** |
-| Gutenberg blocks, classic/child themes, Elementor templates | Docs only | No scaffold, no templates, no checks |
+| Classic and child themes (Elementor-ready) | Good (added in 1.3.0) | Run in WordPress with Elementor installed: 52/52 and 53/53; the Theme Builder (Pro) location path is untested |
+| Gutenberg blocks, Elementor import JSON/kits | Docs only | No scaffold, no templates, no checks |
 | Static checker (`check_project.py`) | Fair | Caught 16 of 31 injected defects |
 | Verification story | Good intent, no tooling | Tells you to run WordPress; ships nothing to do it (added here) |
 
@@ -96,7 +98,7 @@ Severity: **High** = breaks a user's result; **Med** = silently weakens a guaran
 | W2 | High (Windows) | **Persian font never bundled on Windows**, two stacked bugs: `npm` is `npm.cmd` (`WinError 2`), then `tar` globs `[wght]` (exit 1). The scaffold prints one line and carries on, so the theme silently ships without its font. | reproduced on this machine; `tests/...font_fetch...` fails on 1.0.0 | **Fixed** |
 | W3 | Med | **The checker misses 15 of 31 defect classes**, including ones SKILL.md calls decisive: `echo get_option()` (unescaped call result), `printf('<a href="%s">', $url)`, input only `wp_unslash()`-ed, an `admin_post_` handler with no nonce and no capability check, SQL built on a previous line, public write route, `unserialize()`, `file_get_contents($url)`, `include` of a user path, concatenated translations, `letter-spacing`, `translateX`/`background-position`, incomplete `uninstall.php`, PHP-8-only syntax in a PHP 7.4 plugin, leftover `var_dump`. Rule 4 ("nonce **and** capability") is only checked for `wp_ajax_*`. | `benchmarks/results/mutation.md` | Open |
 | W4 | Med | **No runtime test ships.** The skill tells you to run WordPress but gives no script; static checks cannot see W1. | W1 was invisible to `check_project.py` | **Partly fixed**: recipe added to `qa-and-delivery.md`; runner lives in `benchmarks/` |
-| W5 | Med | **Three of six advertised deliverables have no scaffold**: Gutenberg blocks, classic/child themes, Elementor import JSON/kits are prose only (no template, no check, no test). The description promises them. | `assets/templates/` has plugin, elementor-addon, block-theme | Open |
+| W5 | Med | **Three of six advertised deliverables had no scaffold**: Gutenberg blocks, classic/child themes, Elementor import JSON/kits were prose only. | `assets/templates/` had plugin, elementor-addon, block-theme | **Partly fixed in 1.3.0**: classic-theme and child-theme scaffolds. Gutenberg blocks and Elementor kits still open |
 | W6 | Med | **Persian is mandatory.** `scaffold --no-i18n` then `package_zip` refuses (3 errors: no `.pot`, `.po`, `.mo`); the only way out is `--skip-check`, which also skips every real check. `check_project` hard-codes `fa_IR`. Other languages are second-class. | edge probe P1 | Open |
 | W7 | Low-Med | **`build/`, `bin/`, `tests/` are invisible to string extraction and the checker.** Compiled Gutenberg blocks (`build/render.php`) lose their strings. | probe P3: string in `build/render.php` -> 0 hits in `.pot` | Open |
 | W8 | Low | **Reserved-word namespace.** `--prefix print` generates `namespace Print;`, a parse error on PHP 7.4 (parses on 8.x). No validation of prefix/slug against PHP keywords. | probe P2, `php-wasm` 7.4 vs 8.3 | Open |
@@ -127,7 +129,7 @@ in the test input, not in the tool.) It is now covered by a test.
 3. **Let the language be a parameter** (`--lang`, default `fa_IR`, `--no-persian`), so an English-only or
    Arabic project can be packaged without `--skip-check` (W6).
 4. **Add scaffolds for the three missing deliverables** or remove them from the description: a dynamic block
-   (`block.json` + `render.php`), a child theme, an Elementor template JSON (W5).
+   (`block.json` + `render.php`) and an Elementor template JSON (W5; the child theme and a classic theme shipped in 1.3.0).
 5. Validate `--prefix`/`--slug` against PHP reserved words; stop skipping `build/` for strings that come from
    PHP; make a missing font a warning in the final message, not a one-liner (W2/W7/W8).
 6. Run the examples in CI against Playground so a Jalali-style regression cannot return.

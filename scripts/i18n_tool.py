@@ -467,9 +467,14 @@ def cmd_po(root, kind, domain, lang, glossary_path):
         if has:
             tr[key] = val
             kept += 1
-        elif not e["plural"]:
+        else:
             g = gloss.get(key) or gloss.get((None, key[1]))
-            if g:
+            if e["plural"]:
+                # plurals are seeded from a JSON list: ["form for 1", "form for other numbers"]
+                if isinstance(g, list) and len(g) >= 2 and all(isinstance(x, str) and x for x in g[:2]):
+                    tr[key] = g[:2]
+                    seeded += 1
+            elif isinstance(g, str) and g:
                 tr[key] = g
                 seeded += 1
     write_entries(po, cat, domain, lang=lang, translations=tr)

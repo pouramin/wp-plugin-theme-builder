@@ -26,11 +26,12 @@ if ( ! function_exists( '__PREFIX___enqueue' ) ) {
 	 * @return void
 	 */
 	function __PREFIX___enqueue() {
+		// get_template_directory_uri(), not get_stylesheet_uri(): with a child theme active the latter is the child's file.
 		wp_enqueue_style(
 			'__SLUG__-style',
-			get_stylesheet_uri(),
+			get_template_directory_uri() . '/style.css',
 			array(),
-			wp_get_theme()->get( 'Version' )
+			wp_get_theme( get_template() )->get( 'Version' )
 		);
 	}
 }

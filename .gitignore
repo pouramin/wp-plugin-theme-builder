@@ -25,3 +25,6 @@ graphify-out/
 
 # Pristine copy of the skill as received (version 1.0.0), kept for diffing
 .original-1.0.0/
+
+# Market study: demo list names commercial products; keep it local
+benchmarks/market/sample.txt

@@ -2,6 +2,55 @@
 
 All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow SemVer.
 
+## [1.3.0] - 2026-11-30
+
+Two proposals from `docs/MARKET-STUDY.md`: Elementor-ready classic and child themes, and Persian digits by font.
+
+### Added
+- **`scaffold.py classic-theme`**: a PHP-template theme that works with Elementor and without it. Templates for header,
+  footer, index, single, page, archive, search, 404, comments and sidebar; `inc/elementor.php` registers Elementor's
+  Theme Builder locations (Pro) and every template falls back to its own markup; logical CSS only, skip link,
+  `wp_body_open()`, one `<h1>` per view, bundled Vazirmatn, Persian translation seeded for every string.
+- **`scaffold.py child-theme --parent <folder>`**: `Template:` header, the child's own text domain, and a stylesheet
+  enqueue that puts the parent first.
+- **`--digits fa` (block and classic themes)**: bundles Vazirmatn's official Farsi-Digits build (`--fd-weights`,
+  default 400,500,700, about 48 KB each) next to the variable font and applies it only on Persian pages
+  (`html:lang(fa)`), with `.digits-latin` for numbers that must stay Latin. Verified by rendering: it also turns
+  "Order 4815" into "Order ۴۸۱۵" inside English text, which is why it is scoped.
+- **Checker**: classic themes are scanned for visible text typed into PHP templates; child themes (a `Template:` header)
+  no longer need `index.php`.
+- **`i18n_tool.py`**: the glossary can seed plural entries with a JSON list `[form for 1, form for other]`. Without it a
+  fresh scaffold with a plural string failed its own checker.
+- **SKILL.md**: "Theme architecture" decision (ask once: Elementor-based classic theme or block theme; unattended default
+  by what the request mentions), the new scaffold commands, `references/classic-and-child-themes.md` rewritten,
+  `i18n-persian-rtl.md` section 6 on Persian digits by font, pointers in the block-theme and Elementor references.
+- `assets/fa-glossary.json`: Persian for the classic-theme strings and the "Vazirmatn FD" family (unreviewed by a native speaker).
+- `benchmarks/runtime/probe_theme_classic.php` and `runtime_test.py --kind classic [--parent-dir] [--with-plugin elementor]`:
+  renders every template type in real WordPress with Elementor installed from wordpress.org.
+- `examples/theme-classic-elementor/`: a classic theme (Persian digits) and its child, with zips.
+- 17 tests (`tests/test_themes.py`).
+
+### Fixed
+- **Parent themes enqueued `get_stylesheet_uri()`**, which is the *child's* `style.css` when a child is active, so the
+  child's CSS loaded before the parent's. Found by the classic-theme runtime test (its first run reported the parent's
+  link after the child's; that run's output was overwritten by the fixed re-run and is not kept, but the check that
+  caught it, `parent_style_loaded_before_child_style`, is in the probe). Parents now enqueue `get_template_directory_uri() . '/style.css'`. This also applies to the
+  existing `block-theme` scaffold, where a child would otherwise have lost the parent's `style.css` (for example the
+  Persian-digits rule).
+
+### Verified
+Real WordPress 7.1.5 / PHP 7.4.33, `WP_DEBUG` on, Elementor installed from wordpress.org: classic theme **52/52**, its child
+**53/53**, classic theme with no builder **48/48** (`benchmarks/results/runtime_C_*.json`).
+
+### Not verified
+Elementor Pro's Theme Builder locations (Pro is not installable here, so only the fallback path runs); how the themes look
+in a browser; the Persian wording of the new strings.
+
+`--digits fa`: the Farsi-Digits font itself was verified by rendering it in isolation (Latin 0-9 come out as Persian
+digits, also inside English text). Inside WordPress only the **wiring** is checked: the faces the stylesheet references
+exist on disk and the rule is scoped to `html:lang(fa)`. No run confirmed the digits appear on a rendered Persian page, and
+fonts chosen in Elementor's own Site Settings override the theme stack (documented in `classic-and-child-themes.md`).
+
 ## [1.2.0] - 2026-11-29
 
 Optional pairing with the companion skill [`ui-ux-design-engine`](https://github.com/pouramin/ui-ux-design-engine).

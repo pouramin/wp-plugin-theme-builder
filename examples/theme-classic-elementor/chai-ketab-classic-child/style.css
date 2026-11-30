@@ -1,0 +1,22 @@
+/*
+Theme Name: Chai & Ketab Classic Child
+Theme URI: https://example.com/
+Author: pouramin
+Description: Child theme of Chai & Ketab Classic.
+Version: 0.1.0
+Requires at least: 6.5
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Template: chai-ketab-classic
+Text Domain: chai-ketab-classic-child
+Domain Path: /languages
+Tags: child-theme, rtl-language-support, translation-ready
+*/
+
+/*
+ * Child theme of "chai-ketab-classic". Put your overrides here; the parent's stylesheet is loaded first by functions.php.
+ * Use logical properties (margin-inline-start, padding-inline, text-align: start, inset-inline-end) so one rule
+ * serves English (LTR) and Persian (RTL). If you must write physical left/right, scope it:
+ *   [dir="rtl"] .my-class { ... }
+ */

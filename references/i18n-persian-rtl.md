@@ -81,7 +81,7 @@ Admin screens: use core's classes (`wrap`, `form-table`, `widefat`) and WordPres
 
 ## 5. Fonts & typography
 
-- Default Persian web font: **Vazirmatn** (SIL OFL; free to bundle). Fetch via `npm pack vazirmatn` and use `package/fonts/webfonts/Vazirmatn[wght].woff2` (variable font; `scaffold.py block-theme` does this). Ship `OFL.txt`. Alternative libre fonts: Sahel, Shabnam, Samim, Estedad (check each license).
+- Default Persian web font: **Vazirmatn** (SIL OFL; free to bundle). Fetch via `npm pack vazirmatn` and use `package/fonts/webfonts/Vazirmatn[wght].woff2` (variable font; `scaffold.py block-theme` and `classic-theme` do this). Ship `OFL.txt`. Alternative libre fonts: Sahel, Shabnam, Samim, Estedad (check each license). Commercial Persian themes mostly ship another self-hosted family (YekanBakh, IranYekan and Peyda turned up in a small marketplace study); a client may ask for one. Check its licence before bundling; Vazirmatn is the licence-safe default.
 - **Bundle locally**; do not hotlink Google Fonts or CDNs (privacy rules, wordpress.org guidelines, reliability on filtered networks).
 - Block theme: `theme.json` → `settings.typography.fontFamilies[].fontFace[].src: ["file:./assets/fonts/Vazirmatn-VF.woff2"]` with `fontWeight: "100 900"`, `fontDisplay: swap`.
 - Classic/plugin CSS: `@font-face { font-family: Vazirmatn; src: url(../fonts/Vazirmatn-VF.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }`.
@@ -111,6 +111,11 @@ function myp_normalize_fa( $s ) {
 ```
 - **Always convert incoming numeric input with `myp_to_latin_digits()` before `absint()`/`floatval()`/regex**, otherwise Persian digits silently become 0.
 - Offer digit style as a setting (Latin / Persian) and apply it on output only; default to the site's convention.
+
+**Persian digits by font instead of by PHP (themes): `scaffold.py <theme> --digits fa`.** Vazirmatn ships an official *Farsi-Digits* build ("Vazirmatn FD", 9 static weights, OFL; checked in the `vazirmatn` npm package) that draws Latin `0-9` as `۰-۹`. Several Persian marketplace themes use the same idea under the name "FaNum". It is the right tool for *theme* text (prices, dates, counters, anything you did not write the PHP for), because the underlying text stays Latin: copy, search, `absint()`, screen readers and `<input type="number">` are unaffected.
+- **It changes every digit in the text it styles**, including a phone number, order code or year inside an English sentence (verified by rendering: "Order 4815" becomes "Order ۴۸۱۵"). The scaffold therefore applies it only on Persian pages (`html:lang(fa)`), so English pages keep Latin digits, and provides `.digits-latin` (`<span class="digits-latin">0912...</span>`) for anything that must stay Latin on a Persian page.
+- It bundles both fonts: the variable font for non-Persian pages and static FD weights (default 400, 500, 700; `--fd-weights`; about 48 KB each) for Persian pages.
+- Use the PHP converter above instead when a *plugin* prints the number, when only some numbers should be Persian, or when output goes to a context without your CSS (emails, REST, PDFs).
 - Use `number_format_i18n()` for separators; it follows the locale file.
 - Use the `mb_*` string functions for Persian text, never `strlen`/`substr`.
 

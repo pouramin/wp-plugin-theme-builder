@@ -42,7 +42,9 @@ jobs:
           python scripts/scaffold.py plugin --name "Ci Plugin" --slug ci-plugin --out /tmp/ci --no-i18n
           python scripts/scaffold.py elementor-addon --name "Ci Addon" --slug ci-addon --out /tmp/ci --no-i18n
           python scripts/scaffold.py block-theme --name "Ci Theme" --slug ci-theme --out /tmp/ci --no-i18n --no-font
-          find /tmp/ci examples/*/after -name '*.php' -print0 | xargs -0 -n1 php -l
+          python scripts/scaffold.py classic-theme --name "Ci Classic" --slug ci-classic --out /tmp/ci --no-i18n --no-font --digits fa
+          python scripts/scaffold.py child-theme --name "Ci Child" --slug ci-child --parent ci-classic --out /tmp/ci --no-i18n
+          find /tmp/ci examples/*/after examples/theme-classic-elementor -name '*.php' -print0 | xargs -0 -n1 php -l
 
   mutation:
     name: Checker mutation test

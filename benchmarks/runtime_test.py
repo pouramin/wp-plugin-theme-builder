@@ -23,7 +23,8 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROBES = {"plugin": os.path.join(HERE, "runtime", "probe_plugin_A.php"), "theme": os.path.join(HERE, "runtime", "probe_theme_B.php")}
+PROBES = {"plugin": os.path.join(HERE, "runtime", "probe_plugin_A.php"), "theme": os.path.join(HERE, "runtime", "probe_theme_B.php"),
+          "classic": os.path.join(HERE, "runtime", "probe_theme_classic.php")}
 
 FUNCS_1 = ["__", "_e", "esc_html__", "esc_attr__", "esc_html_e", "esc_attr_e"]
 FUNCS_2 = ["_x", "_ex", "esc_html_x", "esc_attr_x"]
@@ -63,7 +64,11 @@ def extract_strings(root, slug):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("plugin_dir", help="folder of the plugin or theme (folder name = slug)")
-    ap.add_argument("--kind", choices=["plugin", "theme"], default="plugin")
+    ap.add_argument("--kind", choices=["plugin", "theme", "classic"], default="plugin",
+                    help="plugin; theme = block theme; classic = PHP-template theme or a child of one")
+    ap.add_argument("--parent-dir", help="classic: folder of the parent theme when testing a child theme (mounted beside it)")
+    ap.add_argument("--with-plugin", action="append", default=[], metavar="SLUG",
+                    help="install and activate this wordpress.org plugin first (for example: elementor); repeatable")
     ap.add_argument("--cli", required=True, help="path to @wp-playground/cli/cli.js")
     ap.add_argument("--out", required=True)
     ap.add_argument("--php", default="7.4")
@@ -84,17 +89,30 @@ def main():
     os.makedirs(res_dir)
     shutil.copy(PROBES[a.kind], os.path.join(res_dir, "probe.php"))
     strings = extract_strings(plugin_dir, slug)
-    json.dump({"slug": slug, "plugin_file": plugin_file, "strings": strings}, open(os.path.join(res_dir, "config.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    parent_slug = os.path.basename(os.path.abspath(a.parent_dir)) if a.parent_dir else None
+    json.dump({"slug": slug, "plugin_file": plugin_file, "strings": strings, "parent": parent_slug,
+               "elementor": "elementor" in a.with_plugin}, open(os.path.join(res_dir, "config.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
     def run_step(phase):
         return {"step": "runPHP", "code": f"<?php $PHASE = '{phase}'; require '/results/probe.php';"}
 
     steps = [
         {"step": "defineWpConfigConsts", "consts": {"WP_DEBUG": True, "WP_DEBUG_LOG": True, "WP_DEBUG_DISPLAY": a.show_errors, "SCRIPT_DEBUG": True}},
+    ]
+    for pl in a.with_plugin:
+        steps.append({"step": "installPlugin", "pluginData": {"resource": "wordpress.org/plugins", "slug": pl}, "options": {"activate": True}})
+    steps += [
         ({"step": "activatePlugin", "pluginPath": plugin_file} if a.kind == "plugin"
          else {"step": "activateTheme", "themeFolderName": slug}),
-        run_step("en"),
     ]
+    if a.kind == "classic":
+        # one WordPress request per template view (header.php is loaded with require_once)
+        views = ["setup", "home", "single", "page", "category", "search", "search0", "notfound", "xss"]
+        if "elementor" in a.with_plugin and not a.parent_dir:
+            views.append("canvas")
+        steps += [run_step(v) for v in views]
+    else:
+        steps.append(run_step("en"))
     steps += [
         # Force the site locale for every later request (the WPLANG option alone is not honoured in Playground).
         {"step": "writeFile", "path": "/wordpress/wp-content/mu-plugins/force-fa.php",
@@ -110,15 +128,17 @@ def main():
     cmd = ["node", a.cli, "run-blueprint", "--blueprint", bp_path, "--php", a.php,
            "--mount-dir", plugin_dir, f"/wordpress/wp-content/{'plugins' if a.kind == 'plugin' else 'themes'}/{slug}",
            "--mount-dir", res_dir, "/results"]
+    if a.parent_dir:
+        cmd += ["--mount-dir", os.path.abspath(a.parent_dir), f"/wordpress/wp-content/themes/{parent_slug}"]
     print("running WordPress ... (about a minute)")
     p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
     tail = "\n".join((p.stdout + p.stderr).strip().splitlines()[-60:])
 
     phases = {}
-    for ph in ("en", "fa", "end"):  # theme runs only en + fa
-        f = os.path.join(res_dir, f"phase_{ph}.json")
-        if os.path.isfile(f):
-            phases[ph] = json.load(open(f, encoding="utf-8"))
+    for f in sorted(os.listdir(res_dir)):  # phase_<name>.json, one per probe phase
+        m = re.fullmatch(r"phase_(\w+)\.json", f)
+        if m:
+            phases[m.group(1)] = json.load(open(os.path.join(res_dir, f), encoding="utf-8"))
     checks = {}
     for ph, d in phases.items():
         for k, v in d.get("checks", {}).items():

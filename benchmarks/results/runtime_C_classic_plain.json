@@ -1,0 +1,213 @@
+{
+  "plugin": "chai-ketab-classic",
+  "ran_in_wordpress": true,
+  "exit_code": 0,
+  "php": "7.4.33",
+  "wp": "7.1.5",
+  "passed": 48,
+  "total": 48,
+  "i18n": {
+    "translated": 11,
+    "total": 11,
+    "untranslated": []
+  },
+  "is_rtl_in_fa": null,
+  "debug_log_plugin_lines": [],
+  "debug_log_total_lines": 0,
+  "debug_log_other_lines": [],
+  "checks": {
+    "category_renders": {
+      "pass": true,
+      "detail": "archive.php, 53807 bytes"
+    },
+    "category_has_exactly_one_h1": {
+      "pass": true,
+      "detail": "1 <h1> elements"
+    },
+    "category_lists_both_posts": {
+      "pass": true,
+      "detail": ""
+    },
+    "debug_log_clean_for_theme_after_category": {
+      "pass": true,
+      "detail": "0 theme-related notices"
+    },
+    "locale_is_fa_IR": {
+      "pass": true,
+      "detail": "fa_IR"
+    },
+    "runtime_translation_100pct": {
+      "pass": true,
+      "detail": "11/11 strings return Persian at runtime"
+    },
+    "html_lang_is_fa_IR": {
+      "pass": true,
+      "detail": "language_attributes() follows the locale"
+    },
+    "skip_link_is_persian": {
+      "pass": true,
+      "detail": ""
+    },
+    "footer_copyright_is_persian": {
+      "pass": true,
+      "detail": ""
+    },
+    "plural_comment_count_is_persian": {
+      "pass": true,
+      "detail": ""
+    },
+    "debug_log_clean_for_theme_after_fa": {
+      "pass": true,
+      "detail": "0 theme-related notices"
+    },
+    "home_renders": {
+      "pass": true,
+      "detail": "index.php, 52906 bytes"
+    },
+    "skip_link_and_main_landmark": {
+      "pass": true,
+      "detail": ""
+    },
+    "html_lang_attribute_present": {
+      "pass": true,
+      "detail": ""
+    },
+    "viewport_meta_present": {
+      "pass": true,
+      "detail": ""
+    },
+    "primary_menu_printed": {
+      "pass": true,
+      "detail": ""
+    },
+    "theme_stylesheet_linked": {
+      "pass": true,
+      "detail": ""
+    },
+    "wp_head_ran_and_printed_styles": {
+      "pass": true,
+      "detail": ""
+    },
+    "footer_copyright_printed": {
+      "pass": true,
+      "detail": ""
+    },
+    "debug_log_clean_for_theme_after_home": {
+      "pass": true,
+      "detail": "0 theme-related notices"
+    },
+    "notfound_renders": {
+      "pass": true,
+      "detail": "404.php, 36070 bytes"
+    },
+    "notfound_has_exactly_one_h1": {
+      "pass": true,
+      "detail": "1 <h1> elements"
+    },
+    "notfound_message": {
+      "pass": true,
+      "detail": ""
+    },
+    "debug_log_clean_for_theme_after_notfound": {
+      "pass": true,
+      "detail": "0 theme-related notices"
+    },
+    "page_renders": {
+      "pass": true,
+      "detail": "page.php, 36126 bytes"
+    },
+    "page_has_exactly_one_h1": {
+      "pass": true,
+      "detail": "1 <h1> elements"
+    },
+    "page_shows_its_content": {
+      "pass": true,
+      "detail": ""
+    },
+    "debug_log_clean_for_theme_after_page": {
+      "pass": true,
+      "detail": "0 theme-related notices"
+    },
+    "search_renders": {
+      "pass": true,
+      "detail": "search.php, 55492 bytes"
+    },
+    "search_has_exactly_one_h1": {
+      "pass": true,
+      "detail": "1 <h1> elements"
+    },
+    "search_finds_the_post": {
+      "pass": true,
+      "detail": ""
+    },
+    "debug_log_clean_for_theme_after_search": {
+      "pass": true,
+      "detail": "0 theme-related notices"
+    },
+    "search_empty_renders": {
+      "pass": true,
+      "detail": "search.php, 53342 bytes"
+    },
+    "search_no_results_message": {
+      "pass": true,
+      "detail": ""
+    },
+    "debug_log_clean_for_theme_after_search0": {
+      "pass": true,
+      "detail": "0 theme-related notices"
+    },
+    "theme_active": {
+      "pass": true,
+      "detail": "chai-ketab-classic"
+    },
+    "is_classic_not_block": {
+      "pass": true,
+      "detail": ""
+    },
+    "digits_font_files_exist": {
+      "pass": true,
+      "detail": "3 FD faces referenced, all present"
+    },
+    "digits_font_scoped_to_persian_pages": {
+      "pass": true,
+      "detail": "html:lang(fa) rule"
+    },
+    "sample_content_created": {
+      "pass": true,
+      "detail": "category 2, first post 4"
+    },
+    "debug_log_clean_for_theme_after_setup": {
+      "pass": true,
+      "detail": "0 theme-related notices"
+    },
+    "single_renders": {
+      "pass": true,
+      "detail": "single.php, 57069 bytes"
+    },
+    "single_has_exactly_one_h1": {
+      "pass": true,
+      "detail": "1 <h1> elements"
+    },
+    "comments_render": {
+      "pass": true,
+      "detail": "comment text and the singular count"
+    },
+    "debug_log_clean_for_theme_after_single": {
+      "pass": true,
+      "detail": "0 theme-related notices"
+    },
+    "search_with_script_in_query_renders": {
+      "pass": true,
+      "detail": "search.php, 53438 bytes"
+    },
+    "search_query_is_escaped": {
+      "pass": true,
+      "detail": "results heading: Search results for: &lt;script&gt;alert(1)&lt;/script&gt;"
+    },
+    "debug_log_clean_for_theme_after_xss": {
+      "pass": true,
+      "detail": "0 theme-related notices"
+    }
+  },
+  "cli_tail": ""
+}

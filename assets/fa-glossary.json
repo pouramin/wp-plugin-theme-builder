@@ -91,5 +91,17 @@
 	"Space size name\u00043X large": "۳ برابر بزرگ",
 	"Style variation name\u0004Dark": "تیره",
 
+	"_theme_scaffold_comment": "Strings of the classic-theme and child-theme scaffolds and the Farsi-Digits font family. Plural entries are [form for 1, form for other numbers]. Not yet reviewed by a native speaker.",
+	"%s comment": ["%s دیدگاه", "%s دیدگاه"],
+	"Comments are closed.": "دیدگاه‌ها بسته شده‌اند.",
+	"Footer menu": "منوی پایین صفحه",
+	"© %1$s %2$s. All rights reserved.": "© %1$s %2$s. تمامی حقوق محفوظ است.",
+	"Primary menu": "منوی اصلی",
+	"Sidebar": "نوار کناری",
+	"Widgets added here appear next to your content.": "ابزارک‌هایی که اینجا اضافه کنید کنار محتوای شما نمایش داده می‌شوند.",
+	"Search results for: %s": "نتایج جست‌وجو برای: %s",
+	"Nothing found": "چیزی پیدا نشد",
+	"Font family name\u0004Vazirmatn FD": "وزیرمتن (ارقام فارسی)",
+
 	"Skip to content": "پرش به محتوا"
 }
